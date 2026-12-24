@@ -1,0 +1,444 @@
+/* labVir - Core Stylesheet (100% Offline, HP & PID Responsive) */
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-soft: #eef4fa;
+  --text: #162235;
+  --muted: #52637a;
+  --border: #d8e2ee;
+  --ipa: #0d9488;
+  --ipa-dark: #0f766e;
+  --ipa-soft: #e6f7f5;
+  --inf: #4f46e5;
+  --inf-dark: #4338ca;
+  --inf-soft: #eef0ff;
+  --accent: var(--ipa);
+  --accent-dark: var(--ipa-dark);
+  --accent-soft: var(--ipa-soft);
+  --ok: #16a34a;
+  --ok-soft: #eafaf0;
+  --warn: #d97706;
+  --warn-soft: #fef6e7;
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(18, 38, 63, 0.08);
+  --tap: 44px;
+}
+
+body.theme-ipa {
+  --accent: var(--ipa);
+  --accent-dark: var(--ipa-dark);
+  --accent-soft: var(--ipa-soft);
+}
+
+body.theme-inf {
+  --accent: var(--inf);
+  --accent-dark: var(--inf-dark);
+  --accent-soft: var(--inf-soft);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image: radial-gradient(#cfdbe8 1px, transparent 1px);
+  background-size: 22px 22px;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Header Simulasi */
+.lab-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.lab-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lab-title-group {
+  min-width: 0;
+}
+
+.lab-title {
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.lab-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  margin-top: 3px;
+}
+
+.lab-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Tombol Ramah Sentuh (>= 44px) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+.btn-audio.is-playing {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+  color: #92400e;
+}
+
+/* Workspace Simulasi: HP (Vertikal) & PID (Lebar) */
+.lab-main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 14px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.lab-stage-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.lab-stage {
+  position: relative;
+  width: 100%;
+  min-height: 290px;
+  background: #f8fbff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lab-stage svg,
+.lab-stage canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.lab-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--surface-soft);
+  border-top: 1px solid var(--border);
+}
+
+.metric-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.metric-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  display: block;
+}
+
+.metric-val {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--accent-dark);
+}
+
+/* Panel Kontrol Putih Solid */
+.lab-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Tabs Eksplorasi / Misi */
+.lab-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: var(--surface-soft);
+  padding: 5px;
+  border-radius: 12px;
+}
+
+.lab-tab {
+  min-height: var(--tap);
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lab-tab.is-active {
+  background: var(--surface);
+  color: var(--accent-dark);
+  box-shadow: 0 2px 8px rgba(18, 38, 63, 0.08);
+}
+
+.tab-pane {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tab-pane.is-active {
+  display: flex;
+}
+
+/* Slider & Kontrol Sentuh */
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.control-value {
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+}
+
+/* Kartu Misi Tantangan */
+.mission-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #fbfdff;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mission-card.is-done {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.mission-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.mission-status {
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.mission-card.is-done .mission-status {
+  background: var(--ok);
+  color: #fff;
+}
+
+/* Laci Konsep "Kenapa Bisa Begitu?" */
+.concept-drawer {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f9fbfe;
+}
+
+.concept-toggle {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.concept-body {
+  display: none;
+  padding: 0 12px 12px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.concept-drawer.is-open .concept-body {
+  display: block;
+}
+
+/* Toast Notifikasi */
+.lab-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%) translateY(90px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #162235;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  z-index: 80;
+}
+
+.lab-toast.is-show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* Mode HP: Kanvas tetap terlihat di atas saat geser kontrol */
+@media (max-width: 899px) {
+  .lab-stage-card {
+    position: sticky;
+    top: 66px;
+    z-index: 20;
+  }
+}
+
+/* Mode PID / Laptop (>= 900px): 68% Kanvas kiri | 32% Kontrol kanan */
+@media (min-width: 900px) {
+  .lab-main {
+    grid-template-columns: minmax(0, 68%) minmax(300px, 32%);
+    align-items: start;
+    padding: 18px 22px;
+    gap: 18px;
+  }
+  .lab-stage {
+    min-height: 460px;
+  }
+}
