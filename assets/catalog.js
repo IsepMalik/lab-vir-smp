@@ -1,4 +1,4 @@
-/* labVir - Katalog Lengkap 41 Modul (33 Bab Inti + 8 Lab Bonus & SDGs/STEAM) */
+/* labVir - Katalog Lengkap 42 Modul (33 Bab Inti + 9 Lab Bonus & SDGs/STEAM) */
 window.LABVIR_CATALOG = [
   // ================= IPA KELAS VII (Edisi Revisi 2023) =================
   { id: "ipa-7-bab1", mapel: "IPA", kelas: 7, bab: "Bab 1", edisi: "Rev. 2023", judul: "Hakikat Ilmu Sains dan Metode Ilmiah", simulasi: "Lab Virtual Variabel dan Pengukuran", deskripsi: "Uji variabel bebas/kontrol serta baca mistar, neraca, stopwatch, dan grafik hasil uji.", file: "simulasi/ipa-7-bab1.html", status: "siap" },
@@ -53,5 +53,6 @@ window.LABVIR_CATALOG = [
   { id: "inf-ekstra-sort", mapel: "Informatika", kelas: 9, bab: "Lab Bonus", judul: "Arena Sorting & Searching", deskripsi: "Adu kecepatan langkah Bubble Sort vs Selection Sort serta Linear vs Binary Search pada data yang sama, lengkap dengan mode 1 langkah dan 4 misi tantangan.", file: "simulasi/inf-ekstra-sort.html", status: "siap", kataKunci: ["sorting", "searching", "bubble sort", "selection sort", "linear search", "binary search", "algoritma", "efisiensi"]},
 
   // ================= MODUL BONUS SDGs + STEAM =================
-  { id: "sdg-6-air-bersih", mapel: "IPA", kelas: 8, bab: "SDGs 6 + STEAM", edisi: "Bonus 2026", judul: "Air Bersih dan Sanitasi", simulasi: "Simulator Filter Air Pintar (SDGs 6 + STEAM)", deskripsi: "Rancang ketebalan kerikil, pasir silika, dan arang aktif sambil menyeimbangkan kejernihan (NTU), debit aliran, dan estimasi biaya rakitan.", file: "simulasi/sdg-6-air-bersih.html", status: "siap", kataKunci: ["SDGs", "SDGs 6", "STEAM", "air bersih", "sanitasi", "filter air", "filtrasi", "NTU", "debit", "arang aktif"] }
+  { id: "sdg-6-air-bersih", mapel: "IPA", kelas: 8, bab: "SDGs 6 + STEAM", edisi: "Bonus 2026", judul: "Air Bersih dan Sanitasi", simulasi: "Simulator Filter Air Pintar (SDGs 6 + STEAM)", deskripsi: "Rancang ketebalan kerikil, pasir silika, dan arang aktif sambil menyeimbangkan kejernihan (NTU), debit aliran, dan estimasi biaya rakitan.", file: "simulasi/sdg-6-air-bersih.html", status: "siap", kataKunci: ["SDGs", "SDGs 6", "STEAM", "air bersih", "sanitasi", "filter air", "filtrasi", "NTU", "debit", "arang aktif"] },
+  { id: "sdg-7-energi-bersih", mapel: "IPA", kelas: 9, bab: "SDGs 7 + STEAM", edisi: "Bonus 2026", judul: "Energi Bersih dan Hemat Listrik", simulasi: "Simulator Rumah Surya Mini (SDGs 7 + STEAM)", deskripsi: "Atur panel surya atap, sudut cahaya matahari, lampu LED vs pijar, dan ventilasi silang untuk mencapai rumah Net-Zero.", file: "simulasi/sdg-7-energi-bersih.html", status: "siap", kataKunci: ["SDGs", "SDGs 7", "STEAM", "energi bersih", "rumah surya", "panel surya", "LED", "net-zero", "hemat listrik"] }
 ];
