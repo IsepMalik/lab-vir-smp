@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri Aksi &amp; Poster Kampanye (SDGs + STEAM) — labVir</title>
+  <style>
+    :root {
+      --lv-bg: #f8fafc;
+      --lv-card: #ffffff;
+      --lv-text: #0f172a;
+      --lv-muted: #475569;
+      --lv-border: #e2e8f0;
+      --lv-teal: #0d9488;
+      --lv-teal-dark: #0f766e;
+      --lv-indigo: #4f46e5;
+      --lv-indigo-dark: #3730a3;
+      --lv-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --lv-radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(#cbd5e1 1px, transparent 1px) 0 0 / 24px 24px,
+        var(--lv-bg);
+      color: var(--lv-text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .hdr {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 48%, #4f46e5 100%);
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .hdr-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .hdr-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 2px;
+    }
+    .hdr h1 { margin: 0; font-size: clamp(1.05rem, 2.3vw, 1.38rem); font-weight: 800; line-height: 1.2; }
+    .hdr-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s, transform 0.12s;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.28); }
+    .btn:active { transform: scale(0.97); }
+    .btn-add { background: #10b981; border-color: #34d399; }
+    .btn-add:hover { background: #059669; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Hero Strip & Stats */
+    .hero-card {
+      background: var(--lv-card);
+      border: 1px solid var(--lv-border);
+      border-radius: var(--lv-radius);
+      padding: 16px 18px;
+      box-shadow: var(--lv-shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-text { max-width: 680px; }
+    .hero-text h2 { margin: 0 0 4px; font-size: 1.08rem; font-weight: 800; color: #0f172a; }
+    .hero-text p { margin: 0; font-size: 0.9rem; color: var(--lv-muted); }
+
+    .stats-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .stat-pill {
+      background: #f1f5f9;
+      border: 1px solid var(--lv-border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 96px;
+    }
+    .stat-pill strong { display: block; font-size: 1.25rem; font-weight: 900; color: var(--lv-teal-dark); }
+    .stat-pill span { font-size: 0.72rem; font-weight: 700; color: var(--lv-muted); text-transform: uppercase; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .chip-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .chip:hover { border-color: var(--lv-teal); color: var(--lv-teal-dark); }
+    .chip.active {
+      background: var(--lv-indigo);
+      border-color: var(--lv-indigo);
+      color: #fff;
+    }
+    .search-box {
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font: inherit;
+      font-size: 0.88rem;
+      min-width: 240px;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .poster-card {
+      background: var(--lv-card);
+      border: 1px solid var(--lv-border);
+      border-radius: var(--lv-radius);
+      overflow: hidden;
+      box-shadow: var(--lv-shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s, box-shadow 0.16s;
+    }
+    .poster-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+    }
+    .poster-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #e2e8f0;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .poster-thumb img, .poster-thumb svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .sdg-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .demo-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(245, 158, 11, 0.94);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .poster-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .poster-title { margin: 0; font-size: 1rem; font-weight: 800; color: #0f172a; line-height: 1.3; }
+    .poster-meta { font-size: 0.78rem; font-weight: 700; color: var(--lv-teal-dark); }
+    .poster-desc { margin: 0; font-size: 0.84rem; color: var(--lv-muted); flex: 1; }
+    .poster-foot {
+      margin-top: 8px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mini-btn {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .mini-btn:hover { background: #e2e8f0; }
+    .mini-btn.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+    .mini-btn.primary { color: #0f766e; border-color: #99f6e4; background: #f0fdfa; }
+
+    /* Empty state */
+    .empty-state {
+      grid-column: 1 / -1;
+      background: #fff;
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 36px 18px;
+      text-align: center;
+      color: var(--lv-muted);
+    }
+
+    /* Drawer Guide */
+    .drawer {
+      background: #fff;
+      border: 1px solid var(--lv-border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .drawer-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 16px;
+      background: #f0fdfa;
+      border: none;
+      color: var(--lv-teal-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: left;
+    }
+    .drawer-body {
+      display: none;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      color: #334155;
+      border-top: 1px solid #99f6e4;
+    }
+    .drawer.open .drawer-body { display: block; }
+    .drawer-body code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal h2 { margin: 0 0 12px; font-size: 1.15rem; font-weight: 800; color: #0f172a; }
+    .form-grid { display: flex; flex-direction: column; gap: 10px; }
+    label.f { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; font-weight: 700; color: var(--lv-muted); }
+    label.f input, label.f select, label.f textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.9rem;
+      color: var(--lv-text);
+    }
+    label.f textarea { min-height: 76px; resize: vertical; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .m-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .m-btn.submit { background: var(--lv-indigo); border-color: var(--lv-indigo); color: #fff; }
+
+    /* Lightbox */
+    .lightbox-box {
+      background: #fff;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+    }
+    .lb-media {
+      width: 100%;
+      background: #0f172a;
+      display: grid;
+      place-items: center;
+      max-height: 60vh;
+      overflow: hidden;
+    }
+    .lb-media img, .lb-media svg { width: 100%; max-height: 60vh; object-fit: contain; display: block; }
+    .lb-info { padding: 16px 20px; }
+    .lb-info h3 { margin: 0 0 4px; font-size: 1.2rem; font-weight: 900; }
+    .lb-info p { margin: 6px 0 14px; color: var(--lv-muted); font-size: 0.92rem; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-left">
+      <a class="btn" href="index.html">← Hub</a>
+      <div>
+        <span class="hdr-badge">SDGs + STEAM · Papan Kampanye</span>
+        <h1>Galeri Aksi &amp; Poster Digital</h1>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button class="btn btn-add" type="button" id="btnOpenAdd">＋ Tambah Karya</button>
+      <button class="btn" type="button" id="btnExport">⤓ Ekspor JSON</button>
+      <button class="btn" type="button" id="btnFullscreen">⛶ Layar Penuh</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <div class="hero-text">
+        <h2>Pajang Rencana Aksi Nyata dari LKPD Siswa</h2>
+        <p>Kumpulan poster kampanye dan foto dokumentasi aksi SDGs + STEAM sekolah. Klik poster untuk memperbesar saat presentasi di Papan Interaktif Digital (PID) atau tambah karya baru langsung dari perangkat ini.</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-pill"><strong id="statTotal">6</strong><span>Karya</span></div>
+        <div class="stat-pill"><strong id="statSdg">6</strong><span>Topik SDG</span></div>
+        <div class="stat-pill"><strong id="statLocal">0</strong><span>Tambahan Lokal</span></div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="chip-group" id="chipGroup">
+        <button class="chip active" type="button" data-filter="Semua">Semua</button>
+        <button class="chip" type="button" data-filter="SDG 6">SDG 6</button>
+        <button class="chip" type="button" data-filter="SDG 7">SDG 7</button>
+        <button class="chip" type="button" data-filter="SDG 12">SDG 12</button>
+        <button class="chip" type="button" data-filter="SDG 3 & 4">SDG 3 &amp; 4</button>
+        <button class="chip" type="button" data-filter="SDG 11">SDG 11</button>
+        <button class="chip" type="button" data-filter="SDG 13">SDG 13</button>
+      </div>
+      <input class="search-box" id="searchInput" type="search" placeholder="Cari judul, kelas, atau kelompok..." />
+    </section>
+
+    <section class="gallery-grid" id="galleryGrid"></section>
+
+    <section class="drawer" id="guideDrawer">
+      <button class="drawer-btn" type="button" id="guideToggle">
+        <span>📌 Panduan Guru: Cara Menampilkan Foto Permanen untuk Semua Siswa</span>
+        <span id="guideArrow">▼</span>
+      </button>
+      <div class="drawer-body">
+        <p>Karya yang ditambah lewat tombol <strong>＋ Tambah Karya</strong> tersimpan lokal di browser perangkat tersebut (<code>localStorage</code>) agar cocok untuk uji coba atau pajangan cepat di laptop/PID kelas.</p>
+        <p>Untuk menampilkan poster secara <strong>permanen di GitHub Pages bagi semua siswa</strong>:</p>
+        <ol style="margin:6px 0 0; padding-left:18px;">
+          <li>Upload file foto/poster terkompresi (JPG/PNG/WebP, disarankan &lt; 300 KB) ke folder <code>assets/galeri/</code> di repo <code>lab-virtual-smp</code>, <strong>atau</strong> simpan di Google Drive sekolah (akses *Siapa saja yang memiliki link*).</li>
+          <li>Klik tombol <strong>⤓ Ekspor JSON</strong> jika sudah mengisi karya dari browser, lalu salin entri barunya ke array <code>DEFAULT_ITEMS</code> di dalam file <code>galeri-aksi.html</code> (isi kolom <code>gambar</code> dengan <code>"assets/galeri/nama-file.jpg"</code> atau URL gambar Drive).</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL TAMBAH KARYA -->
+  <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="modal">
+      <h2 id="addTitle">＋ Tambah Poster / Dokumentasi Aksi</h2>
+      <form class="form-grid" id="addForm">
+        <label class="f">Judul Kampanye / Aksi *
+          <input type="text" id="fJudul" required placeholder="Misal: Kelas 8A Bebas Botol Plastik" />
+        </label>
+        <label class="f">Kelas &amp; Nama Kelompok *
+          <input type="text" id="fKelas" required placeholder="Misal: 8A · Kelompok Hijau" />
+        </label>
+        <label class="f">Kategori SDG *
+          <select id="fSdg" required>
+            <option value="SDG 6">SDG 6 — Air Bersih &amp; Sanitasi</option>
+            <option value="SDG 7">SDG 7 — Energi Bersih &amp; Hemat Listrik</option>
+            <option value="SDG 12" selected>SDG 12 — Produksi &amp; Konsumsi Bijak</option>
+            <option value="SDG 3 & 4">SDG 3 &amp; 4 — Kesejahteraan &amp; Literasi Digital</option>
+            <option value="SDG 11">SDG 11 — Kota &amp; Sekolah Berkelanjutan</option>
+            <option value="SDG 13">SDG 13 — Aksi Perubahan Iklim</option>
+          </select>
+        </label>
+        <label class="f">Deskripsi Singkat Aksi Nyata *
+          <textarea id="fDesc" required placeholder="Ceritakan hasil eksperimen labVir & aksi nyata yang dilakukan..."></textarea>
+        </label>
+        <label class="f">Unggah Foto / Poster Lokal (Opsional, otomatis diperkecil)
+          <input type="file" id="fFile" accept="image/*" />
+        </label>
+        <label class="f">Atau Tempel Link Gambar / Google Drive (Opsional)
+          <input type="url" id="fUrl" placeholder="https://drive.google.com/..." />
+        </label>
+        <div class="modal-actions">
+          <button class="m-btn" type="button" id="btnCancelAdd">Batal</button>
+          <button class="m-btn submit" type="submit">Simpan ke Galeri</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX PREVIEW -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="lightbox-box">
+      <div class="lb-media" id="lbMedia"></div>
+      <div class="lb-info">
+        <span class="poster-meta" id="lbMeta"></span>
+        <h3 id="lbTitle"></h3>
+        <p id="lbDesc"></p>
+        <div class="poster-foot" id="lbLinks"></div>
+        <div class="modal-actions" style="margin-top:12px;">
+          <button class="m-btn" type="button" id="btnCloseLb">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "labvir_galeri_aksi_v1";
+
+      function makeSvgPoster(bg1, bg2, icon, headline, sub, badge) {
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">' +
+          '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="' + bg1 + '"/>' +
+          '<stop offset="100%" stop-color="' + bg2 + '"/>' +
+          '</linearGradient></defs>' +
+          '<rect width="640" height="480" fill="url(#g)"/>' +
+          '<circle cx="560" cy="80" r="110" fill="rgba(255,255,255,0.12)"/>' +
+          '<circle cx="80" cy="420" r="95" fill="rgba(255,255,255,0.1)"/>' +
+          '<text x="320" y="185" font-size="92" text-anchor="middle">' + icon + '</text>' +
+          '<text x="320" y="275" font-family="system-ui,sans-serif" font-size="34" font-weight="900" fill="#ffffff" text-anchor="middle">' + headline + '</text>' +
+          '<text x="320" y="320" font-family="system-ui,sans-serif" font-size="20" font-weight="600" fill="rgba(255,255,255,0.9)" text-anchor="middle">' + sub + '</text>' +
+          '<rect x="200" y="365" width="240" height="42" rx="21" fill="rgba(255,255,255,0.22)"/>' +
+          '<text x="320" y="393" font-family="system-ui,sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">' + badge + '</text>' +
+          '</svg>';
+      }
+
+      // Daftar contoh bawaan — Guru dapat mengganti entri ini dengan path "assets/galeri/..." atau URL Google Drive
+      var DEFAULT_ITEMS = [
+        {
+          id: "demo-sdg-6",
+          sdg: "SDG 6",
+          judul: "Filter Air Pintar Mini Kelas",
+          kelas: "Contoh · Kelas 8 IPA",
+          desc: "Rancangan tabung filtrasi kerikil, pasir silika, dan arang aktif untuk menurunkan kekeruhan air hujan di taman sekolah.",
+          svg: makeSvgPoster("#0f766e", "#0284c7", "💧", "AIR JERNIH, HIDUP SEHAT", "Uji Filtrasi Kerikil • Pasir • Arang", "CONTOH POSTER SDG 6"),
+          sim: "simulasi/sdg-6-air-bersih.html",
+          lkpd: "lkpd/lkpd-sdg-6.html",
+          demo: true
+        },
+        {
+          id: "demo-sdg-7",
+          sdg: "SDG 7",
+          judul: "Gerakan Kelas Hemat Listrik & LED",
+          kelas: "Contoh · Kelas 9 IPA",
+          desc: "Audit lampu ruang kelas dan optimasi ventilasi silang untuk memangkas beban listrik siang hari menuju sekolah Net-Zero.",
+          svg: makeSvgPoster("#0d9488", "#d97706", "☀️", "HEMAT ENERGI, CERAH MASA DEPAN", "Panel Surya • LED • Ventilasi Silang", "CONTOH POSTER SDG 7"),
+          sim: "simulasi/sdg-7-energi-bersih.html",
+          lkpd: "lkpd/lkpd-sdg-7.html",
+          demo: true
+        },
+        {
+          id: "demo-sdg-12",
+          sdg: "SDG 12",
+          judul: "Pekan Tumbler & Bank Sampah Kelas",
+          kelas: "Contoh · Kelas 8 Informatika",
+          desc: "Kampanye pemilahan kompos, bank sampah kertas/plastik, dan kewajiban bawa tumbler untuk menekan sampah ke TPA di bawah 2 kg/mgg.",
+          svg: makeSvgPoster("#3730a3", "#059669", "♻️", "KELAS ZERO WASTE", "Kompos • Bank Sampah • Bawa Tumbler", "CONTOH POSTER SDG 12"),
+          sim: "simulasi/sdg-12-audit-sampah.html",
+          lkpd: "lkpd/lkpd-sdg-12.html",
+          demo: true
+        },
+        {
+          id: "demo-sdg-3-4",
+          sdg: "SDG 3 & 4",
+          judul: "Tantangan 7 Hari Detoks Layar Malam",
+          kelas: "Contoh · Kelas 7 Informatika",
+          desc: "Poster komitmen tidur 8 jam, jeda notifikasi saat belajar fokus, serta cek fakta sebelum membagikan berita di grup kelas.",
+          svg: makeSvgPoster("#4f46e5", "#0284c7", "🧠", "SEHAT FISIK, CERDAS DIGITAL", "Tidur 8 Jam • Cek Fakta • Jaga Privasi", "CONTOH POSTER SDG 3 & 4"),
+          sim: "simulasi/sdg-3-4-literasi-digital.html",
+          lkpd: "lkpd/lkpd-sdg-3-4.html",
+          demo: true
+        },
+        {
+          id: "demo-sdg-11",
+          sdg: "SDG 11",
+          judul: "Peta Biopori & Rute Sepeda Sekolah",
+          kelas: "Contoh · Kelas 9 IPA",
+          desc: "Usulan penempatan lubang resapan biopori dan taman atap mini untuk mengurangi genangan hujan ekstrem sekaligus menyejukkan halaman.",
+          svg: makeSvgPoster("#0f766e", "#15803d", "🌳", "SEKOLAH SEJUK & BEBAS BANJIR", "RTH • Biopori • Jalur Sepeda Aman", "CONTOH POSTER SDG 11"),
+          sim: "simulasi/sdg-11-sekolah-berkelanjutan.html",
+          lkpd: "lkpd/lkpd-sdg-11.html",
+          demo: true
+        },
+        {
+          id: "demo-sdg-13",
+          sdg: "SDG 13",
+          judul: "Kompres File, Kurangi Jejak Karbon",
+          kelas: "Contoh · Kelas 9 IPA & Inf",
+          desc: "Aksi ganda menanam pohon sekolah dan mengompresi foto/video tugas agar hemat ruang cloud serta menekan proyeksi suhu +1,5 °C.",
+          svg: makeSvgPoster("#0f766e", "#1e293b", "🌍", "JAGA BATAS +1,5 °C", "Energi Bersih • Pohon • Hemat Cloud", "CONTOH POSTER SDG 13"),
+          sim: "simulasi/sdg-13-aksi-iklim.html",
+          lkpd: "lkpd/lkpd-sdg-13.html",
+          demo: true
+        }
+      ];
+
+      var activeFilter = "Semua";
+      var searchText = "";
+
+      function toast(msg) {
+        var el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(window.__t);
+        window.__t = setTimeout(function () { el.classList.remove("show"); }, 2500);
+      }
+
+      function loadLocal() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+        catch (e) { return []; }
+      }
+      function saveLocal(arr) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+          return true;
+        } catch (e) {
+          toast("Penyimpanan browser penuh. Gunakan link gambar Drive.");
+          return false;
+        }
+      }
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getAll() {
+        return loadLocal().concat(DEFAULT_ITEMS);
+      }
+
+      function updateStats(all, localArr) {
+        document.getElementById("statTotal").textContent = String(all.length);
+        var sdgs = {};
+        all.forEach(function (i) { sdgs[i.sdg] = true; });
+        document.getElementById("statSdg").textContent = String(Object.keys(sdgs).length);
+        document.getElementById("statLocal").textContent = String(localArr.length);
+      }
+
+      function render() {
+        var localArr = loadLocal();
+        var all = localArr.concat(DEFAULT_ITEMS);
+        updateStats(all, localArr);
+
+        var q = searchText.trim().toLowerCase();
+        var filtered = all.filter(function (item) {
+          var okSdg = activeFilter === "Semua" || item.sdg === activeFilter;
+          var okQ = !q ||
+            (item.judul || "").toLowerCase().indexOf(q) !== -1 ||
+            (item.kelas || "").toLowerCase().indexOf(q) !== -1 ||
+            (item.desc || "").toLowerCase().indexOf(q) !== -1 ||
+            (item.sdg || "").toLowerCase().indexOf(q) !== -1;
+          return okSdg && okQ;
+        });
+
+        var grid = document.getElementById("galleryGrid");
+        if (filtered.length === 0) {
+          grid.innerHTML = '<div class="empty-state"><strong>Belum ada karya yang cocok.</strong><br/>Coba ubah filter atau klik <b>＋ Tambah Karya</b> di kanan atas.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (item) {
+          var media = item.gambar
+            ? '<img src="' + esc(item.gambar) + '" alt="' + esc(item.judul) + '" loading="lazy" />'
+            : (item.svg || makeSvgPoster("#0f766e", "#4f46e5", "🌟", esc(item.sdg), "Karya Aksi Siswa", "LABVIR"));
+          var demoBadge = item.demo ? '<span class="demo-tag">Contoh</span>' : '';
+          var delBtn = !item.demo
+            ? '<button class="mini-btn danger" type="button" data-del="' + esc(item.id) + '">🗑 Hapus</button>'
+            : '';
+          var simBtn = item.sim ? '<a class="mini-btn primary" href="' + esc(item.sim) + '">🧪 Simulasi</a>' : '';
+          var lkpdBtn = item.lkpd ? '<a class="mini-btn" href="' + esc(item.lkpd) + '">📋 LKPD</a>' : '';
+          var extBtn = item.link ? '<a class="mini-btn" href="' + esc(item.link) + '" target="_blank" rel="noopener">↗ Buka Link</a>' : '';
+
+          return '<article class="poster-card">' +
+            '<div class="poster-thumb" data-open="' + esc(item.id) + '">' + media +
+            '<span class="sdg-tag">' + esc(item.sdg) + '</span>' + demoBadge + '</div>' +
+            '<div class="poster-body">' +
+            '<span class="poster-meta">' + esc(item.kelas) + '</span>' +
+            '<h3 class="poster-title">' + esc(item.judul) + '</h3>' +
+            '<p class="poster-desc">' + esc(item.desc) + '</p>' +
+            '<div class="poster-foot">' + simBtn + lkpdBtn + extBtn + delBtn + '</div>' +
+            '</div></article>';
+        }).join("");
+
+        grid.querySelectorAll("[data-open]").forEach(function (el) {
+          el.addEventListener("click", function () { openLightbox(el.getAttribute("data-open")); });
+        });
+        grid.querySelectorAll("[data-del]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = btn.getAttribute("data-del");
+            if (!confirm("Hapus karya lokal ini dari galeri?")) return;
+            var next = loadLocal().filter(function (x) { return x.id !== id; });
+            saveLocal(next);
+            render();
+            toast("Karya berhasil dihapus.");
+          });
+        });
+      }
+
+      function openLightbox(id) {
+        var item = getAll().find(function (x) { return x.id === id; });
+        if (!item) return;
+        var lbMedia = document.getElementById("lbMedia");
+        lbMedia.innerHTML = item.gambar
+          ? '<img src="' + esc(item.gambar) + '" alt="' + esc(item.judul) + '" />'
+          : (item.svg || "");
+        document.getElementById("lbMeta").textContent = item.sdg + " · " + item.kelas;
+        document.getElementById("lbTitle").textContent = item.judul;
+        document.getElementById("lbDesc").textContent = item.desc;
+
+        var links = "";
+        if (item.sim) links += '<a class="mini-btn primary" href="' + esc(item.sim) + '">🧪 Buka Simulasi</a>';
+        if (item.lkpd) links += '<a class="mini-btn" href="' + esc(item.lkpd) + '">📋 Buka LKPD</a>';
+        if (item.link) links += '<a class="mini-btn" href="' + esc(item.link) + '" target="_blank" rel="noopener">↗ Buka Foto / Drive</a>';
+        document.getElementById("lbLinks").innerHTML = links;
+
+        document.getElementById("lightboxModal").classList.add("open");
+      }
+
+      // Filters & Search
+      document.querySelectorAll("#chipGroup .chip").forEach(function (ch) {
+        ch.addEventListener("click", function () {
+          document.querySelectorAll("#chipGroup .chip").forEach(function (c) { c.classList.remove("active"); });
+          ch.classList.add("active");
+          activeFilter = ch.getAttribute("data-filter");
+          render();
+        });
+      });
+      document.getElementById("searchInput").addEventListener("input", function () {
+        searchText = this.value;
+        render();
+      });
+
+      // Guide Drawer
+      document.getElementById("guideToggle").addEventListener("click", function () {
+        var d = document.getElementById("guideDrawer");
+        d.classList.toggle("open");
+        document.getElementById("guideArrow").textContent = d.classList.contains("open") ? "▲" : "▼";
+      });
+
+      // Add Modal
+      var addModal = document.getElementById("addModal");
+      document.getElementById("btnOpenAdd").addEventListener("click", function () { addModal.classList.add("open"); });
+      document.getElementById("btnCancelAdd").addEventListener("click", function () { addModal.classList.remove("open"); });
+      addModal.addEventListener("click", function (e) { if (e.target === addModal) addModal.classList.remove("open"); });
+
+      // Lightbox close
+      var lbModal = document.getElementById("lightboxModal");
+      document.getElementById("btnCloseLb").addEventListener("click", function () { lbModal.classList.remove("open"); });
+      lbModal.addEventListener("click", function (e) { if (e.target === lbModal) lbModal.classList.remove("open"); });
+
+      // Resize image helper for lightweight localStorage
+      function readCompressedImage(file, cb) {
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            var maxW = 800;
+            var scale = Math.min(1, maxW / img.width);
+            var c = document.createElement("canvas");
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            cb(c.toDataURL("image/jpeg", 0.78));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      document.getElementById("addForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var judul = document.getElementById("fJudul").value.trim();
+        var kelas = document.getElementById("fKelas").value.trim();
+        var sdg = document.getElementById("fSdg").value;
+        var desc = document.getElementById("fDesc").value.trim();
+        var url = document.getElementById("fUrl").value.trim();
+        var fileInput = document.getElementById("fFile");
+
+        var simMap = {
+          "SDG 6": ["simulasi/sdg-6-air-bersih.html", "lkpd/lkpd-sdg-6.html"],
+          "SDG 7": ["simulasi/sdg-7-energi-bersih.html", "lkpd/lkpd-sdg-7.html"],
+          "SDG 12": ["simulasi/sdg-12-audit-sampah.html", "lkpd/lkpd-sdg-12.html"],
+          "SDG 3 & 4": ["simulasi/sdg-3-4-literasi-digital.html", "lkpd/lkpd-sdg-3-4.html"],
+          "SDG 11": ["simulasi/sdg-11-sekolah-berkelanjutan.html", "lkpd/lkpd-sdg-11.html"],
+          "SDG 13": ["simulasi/sdg-13-aksi-iklim.html", "lkpd/lkpd-sdg-13.html"]
+        };
+        var pair = simMap[sdg] || ["", ""];
+
+        function finish(imgSrc) {
+          var newItem = {
+            id: "lokal-" + Date.now(),
+            sdg: sdg,
+            judul: judul,
+            kelas: kelas,
+            desc: desc,
+            gambar: imgSrc || "",
+            link: url || "",
+            sim: pair[0],
+            lkpd: pair[1],
+            demo: false
+          };
+          var arr = loadLocal();
+          arr.unshift(newItem);
+          if (saveLocal(arr)) {
+            document.getElementById("addForm").reset();
+            addModal.classList.remove("open");
+            render();
+            toast("Karya berhasil ditambahkan ke galeri!");
+          }
+        }
+
+        if (fileInput.files && fileInput.files[0]) {
+          readCompressedImage(fileInput.files[0], finish);
+        } else {
+          finish(url && /\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(url) ? url : "");
+        }
+      });
+
+      // Export JSON
+      document.getElementById("btnExport").addEventListener("click", function () {
+        var arr = loadLocal();
+        if (arr.length === 0) {
+          toast("Belum ada karya lokal untuk diekspor.");
+          return;
+        }
+        var blob = new Blob([JSON.stringify(arr, null, 2)], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "galeri-aksi-export.json";
+        a.click();
+        toast("File galeri-aksi-export.json diunduh!");
+      });
+
+      // Fullscreen
+      document.getElementById("btnFullscreen").addEventListener("click", function () {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(function () {});
+        } else {
+          document.exitFullscreen().catch(function () {});
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
