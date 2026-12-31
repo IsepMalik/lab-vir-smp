@@ -1,4 +1,4 @@
-/* labVir - Katalog Lengkap 54 Modul (33 Bab Inti + 7 Lab Bonus + 6 Simulasi SDGs/STEAM + 6 LKPD + 1 Duta SDGs + 1 Arena Kuis) */
+/* labVir - Katalog Lengkap 55 Modul (33 Bab Inti + Lab Bonus + SDGs/STEAM + LKPD + Galeri Aksi) */
 window.LABVIR_CATALOG = [
   // ================= IPA KELAS VII (Edisi Revisi 2023) =================
   { id: "ipa-7-bab1", mapel: "IPA", kelas: 7, bab: "Bab 1", edisi: "Rev. 2023", judul: "Hakikat Ilmu Sains dan Metode Ilmiah", simulasi: "Lab Virtual Variabel dan Pengukuran", deskripsi: "Uji variabel bebas/kontrol serta baca mistar, neraca, stopwatch, dan grafik hasil uji.", file: "simulasi/ipa-7-bab1.html", status: "siap" },
@@ -72,5 +72,8 @@ window.LABVIR_CATALOG = [
   { id: "duta-sdgs-sertifikat", mapel: "IPA", kelas: 9, bab: "Piagam SDGs", edisi: "Bonus 2026", judul: "Generator Piagam Duta SDGs SMP", simulasi: "Cetak Sertifikat Otomatis dari Progres 6 LKPD", deskripsi: "Membaca progres localStorage dari ke-6 LKPD SDGs + STEAM. Minimal 4/6 LKPD selesai otomatis membuka piagam lengkap dengan QR verifikasi offline.", file: "sertifikat/duta-sdgs.html", status: "siap", kataKunci: ["sertifikat", "piagam", "duta SDGs", "SDGs", "STEAM", "QR code", "LKPD", "cetak PDF"] },
 
   // ================= ARENA KUIS SDGs + STEAM =================
-  { id: "arena-sdgs", mapel: "IPA", kelas: 9, bab: "Arena Kuis SDGs", edisi: "Bonus 2026", judul: "Tantangan Cepat 5 Menit SDGs + STEAM", simulasi: "Kuis Refleksi 18 Soal HOTS (Solo / Duel Tim A vs Tim B PID)", deskripsi: "18 soal HOTS kontekstual berbasis 6 simulasi SDGs (3, 4, 6, 7, 11, 12, 13) dengan timer 5 menit, mode Duel Tim PID, dan pembahasan instan.", file: "kuis/arena-sdgs.html", status: "siap", kataKunci: ["kuis", "arena", "SDGs", "STEAM", "HOTS", "ice breaking", "PID", "duel", "tantangan cepat", "5 menit"] }
+  { id: "arena-sdgs", mapel: "IPA", kelas: 9, bab: "Arena Kuis SDGs", edisi: "Bonus 2026", judul: "Tantangan Cepat 5 Menit SDGs + STEAM", simulasi: "Kuis Refleksi 18 Soal HOTS (Solo / Duel Tim A vs Tim B PID)", deskripsi: "18 soal HOTS kontekstual berbasis 6 simulasi SDGs (3, 4, 6, 7, 11, 12, 13) dengan timer 5 menit, mode Duel Tim PID, dan pembahasan instan.", file: "kuis/arena-sdgs.html", status: "siap", kataKunci: ["kuis", "arena", "SDGs", "STEAM", "HOTS", "ice breaking", "PID", "duel", "tantangan cepat", "5 menit"] },
+
+  // ================= PAPAN KAMPANYE / GALERI AKSI =================
+  { id: "galeri-aksi", mapel: "IPA", kelas: 9, bab: "Galeri Aksi SDGs", edisi: "Bonus 2026", judul: "Galeri Aksi & Poster Kampanye Digital", simulasi: "Papan Kampanye Sekolah (SDGs + STEAM)", deskripsi: "Pajang poster kampanye dan foto dokumentasi aksi nyata siswa dari LKPD SDGs + STEAM (mendukung unggah lokal & link Drive).", file: "galeri-aksi.html", status: "siap", kataKunci: ["galeri", "poster", "kampanye", "SDGs", "STEAM", "aksi nyata", "LKPD", "pameran"] }
 ];
