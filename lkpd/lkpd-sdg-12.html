@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LKPD: Dasbor Audit Sampah Kelas (Produksi & Konsumsi Bijak) — labVir</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-soft: #e0e7ff;
+      --bg-tint: #eef2ff;
+      --border-tint: #c7d2fe;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .hdr {
+      background: linear-gradient(135deg, #3730a3 0%, #4f46e5 60%, #6366f1 100%);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.16);
+    }
+    .hdr-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .hdr-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(255,255,255,0.2);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 2px;
+    }
+    .hdr h1 { margin: 0; font-size: clamp(1rem, 2.2vw, 1.32rem); font-weight: 800; line-height: 1.25; }
+    .hdr-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { background: rgba(255,255,255,0.28); }
+    .btn-sim {
+      background: #10b981;
+      border-color: #34d399;
+      color: #fff;
+    }
+    .btn-sim:hover { background: #059669; }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 16px rgba(15,23,42,0.04);
+    }
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pemicu {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-tint);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.94rem;
+      margin-top: 10px;
+    }
+    .id-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    input[type="text"], input[type="date"], textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fff;
+    }
+    input:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+      border-color: var(--primary);
+    }
+    textarea { min-height: 76px; resize: vertical; }
+
+    .steam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+    .steam-box {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-tint);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+    .steam-box strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 3px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .table-scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 0.86rem;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 8px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+    td input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.84rem;
+    }
+
+    .mission-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .mission-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .mission-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: #10b981;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rubric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 0.88rem;
+    }
+    .rubric-row:last-child { border-bottom: none; }
+    .score-btns { display: flex; gap: 6px; }
+    .score-btns label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      min-height: 36px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-weight: 800;
+      cursor: pointer;
+      background: #f8fafc;
+    }
+    .score-btns input { display: none; }
+    .score-btns input:checked + span {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 7px;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+    }
+    .total-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-radius: 10px;
+      font-weight: 900;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .save-note {
+      font-size: 0.78rem;
+      color: #059669;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    @media print {
+      .hdr-actions, .save-note, .no-print { display: none !important; }
+      body { background: #fff; }
+      .hdr { background: #fff !important; color: #000 !important; box-shadow: none; border-bottom: 2px solid #0f172a; padding: 8px 0; }
+      .hdr-badge { background: #e2e8f0; color: #0f172a; }
+      .card { box-shadow: none; border: 1px solid #94a3b8; break-inside: avoid; }
+      .wrap { padding: 8px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-left">
+      <a class="btn" href="../index.html">← Hub</a>
+      <div>
+        <span class="hdr-badge">Informatika · Kelas 8 · LKPD SDGs 12 + STEAM</span>
+        <h1>LKPD: Dasbor Audit Sampah Kelas (Produksi & Konsumsi Bijak)</h1>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <a class="btn btn-sim" href="../simulasi/sdg-12-audit-sampah.html" target="_blank" rel="noopener">🧪 Buka Simulasi</a>
+      <button class="btn" type="button" onclick="window.print()">🖨️ Cetak / PDF</button>
+      <button class="btn" type="button" id="btnReset">↺ Reset</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="save-note" id="saveStatus">💾 Jawaban tersimpan otomatis di perangkat ini</div>
+
+    <!-- 1. IDENTITAS & PEMICU -->
+    <section class="card">
+      <h2 class="card-title">1. Identitas &amp; Pemicu Masalah</h2>
+      <div class="id-grid">
+        <label class="field">Nama Siswa<input type="text" data-k="nama" placeholder="Ketik nama lengkap..." /></label>
+        <label class="field">Kelas<input type="text" data-k="kelas" placeholder="Contoh: 8A" /></label>
+        <label class="field">Kelompok<input type="text" data-k="kelompok" placeholder="Nama / nomor kelompok" /></label>
+        <label class="field">Tanggal<input type="date" data-k="tanggal" /></label>
+      </div>
+      <div class="pemicu"><strong>Tantangan Nyata:</strong> Dalam seminggu, satu kelas menghasilkan sekitar 11 kg sampah (organik 4 kg, plastik 3 kg, kertas 2,5 kg, residu 1,5 kg). Bagaimana menekan sampah ke TPA di bawah 2,0 kg/minggu?</div>
+    </section>
+
+    <!-- 2. PETA STEAM -->
+    <section class="card">
+      <h2 class="card-title">2. Peta Integrasi STEAM</h2>
+      <div class="steam-grid"><div class="steam-box"><strong>S · Science</strong>Laju dekomposisi sampah organik, plastik, kertas, residu, dan dampaknya terhadap emisi CO₂e.</div><div class="steam-box"><strong>T · Technology</strong>Dasbor digital interaktif yang mengolah data timbulan sampah menjadi grafik real-time.</div><div class="steam-box"><strong>E · Engineering</strong>Merancang strategi pemilahan kompos, bank sampah daur ulang, dan pencegahan plastik baru.</div><div class="steam-box"><strong>A · Art</strong>Visualisasi grafik batang bertumpuk serta diagram donat yang rapi dan komunikatif.</div><div class="steam-box"><strong>M · Mathematics</strong>Menghitung total massa (kg), persentase tingkat kelola (%), dan estimasi hemat CO₂e.</div></div>
+    </section>
+
+    <!-- 3. OBSERVASI & MISI -->
+    <section class="card">
+      <h2 class="card-title">3. Tabel Observasi Before → After &amp; Checklist Misi</h2>
+      <p style="margin:0 0 10px; font-size:0.86rem; color:var(--muted);">Klik tombol hijau <strong>Buka Simulasi</strong> di kanan atas, lakukan eksperimen, lalu catat hasil datamu di tabel berikut.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Skenario</th><th>Aksi Aktif</th><th>Tingkat Kelola (%)</th><th>Sampah ke TPA (kg)</th><th>Hemat CO₂e (kg)</th></tr></thead>
+          <tbody><tr><td><strong>Awal (Default)</strong></td><td><input type="text" data-k="t_0_1" placeholder="Belum ada aksi aktif" /></td><td><input type="text" data-k="t_0_2" placeholder="Isi hasil..." /></td><td><input type="text" data-k="t_0_3" placeholder="Isi hasil..." /></td><td><input type="text" data-k="t_0_4" placeholder="Isi hasil..." /></td></tr><tr><td><strong>Uji 1 (Kompos + Bank)</strong></td><td><input type="text" data-k="t_1_1" placeholder="Kompos + Bank Sampah" /></td><td><input type="text" data-k="t_1_2" placeholder="Isi hasil..." /></td><td><input type="text" data-k="t_1_3" placeholder="Isi hasil..." /></td><td><input type="text" data-k="t_1_4" placeholder="Isi hasil..." /></td></tr><tr><td><strong>Uji 2 (Aksi Lengkap)</strong></td><td><input type="text" data-k="t_2_1" placeholder="Kompos + Bank + Tumbler" /></td><td><input type="text" data-k="t_2_2" placeholder="Isi hasil..." /></td><td><input type="text" data-k="t_2_3" placeholder="Isi hasil..." /></td><td><input type="text" data-k="t_2_4" placeholder="Isi hasil..." /></td></tr></tbody>
+        </table>
+      </div>
+      <div class="mission-list"><label class="mission-item"><input type="checkbox" data-k="m1" /><span>Misi 1 — Aktifkan Pemilahan Kompos untuk mengalihkan sampah organik kelas.</span></label><label class="mission-item"><input type="checkbox" data-k="m2" /><span>Misi 2 — Aktifkan Bank Sampah Daur Ulang hingga Tingkat Kelola ≥ 50%.</span></label><label class="mission-item"><input type="checkbox" data-k="m3" /><span>Misi 3 — Aktifkan Tumbler & Kotak Makan hingga plastik akhir ≤ 1,5 kg/mgg.</span></label><label class="mission-item"><input type="checkbox" data-k="m4" /><span>Misi 4 — Tekan Sampah ke TPA ≤ 2,0 kg/mgg saat Total Awal ≥ 6,0 kg/mgg.</span></label></div>
+    </section>
+
+    <!-- 4. ANALISIS & RENCANA AKSI -->
+    <section class="card">
+      <h2 class="card-title">4. Analisis Data &amp; Rencana Aksi Nyata</h2>
+      <label class="field" style="margin-bottom:10px;">
+        <span>a. Saklar aksi kelas mana yang paling besar menambah persentase Tingkat Kelola dan Hemat CO₂e? Jelaskan dengan data tabelmu.</span>
+        <textarea data-k="ans1" placeholder="Tulis jawabanmu berbasis angka dari tabel..."></textarea>
+      </label>
+      <label class="field" style="margin-bottom:10px;">
+        <span>b. Mengapa mencegah plastik sejak awal (tumbler & kotak makan) lebih efektif dibanding hanya mendaur ulang?</span>
+        <textarea data-k="ans2" placeholder="Jelaskan alasan ilmiah atau logisnya..."></textarea>
+      </label>
+      <label class="field">
+        <span>c. Tulis 1 kesepakatan piket/aturan bebas sampah plastik sekali pakai di kelasmu minggu depan:</span>
+        <textarea data-k="aksi" placeholder="Tulis langkah konkret yang akan dilakukan minggu depan..."></textarea>
+      </label>
+    </section>
+
+    <!-- 5. REFLEKSI & RUBRIK -->
+    <section class="card">
+      <h2 class="card-title">5. Refleksi &amp; Rubrik Penilaian Ringkas</h2>
+      <label class="field" style="margin-bottom:12px;">
+        <span>1 hal baru yang kupahami hari ini &amp; 1 kebiasaan baik yang ingin kuubah:</span>
+        <textarea data-k="refleksi" placeholder="Tulis refleksi singkatmu..."></textarea>
+      </label>
+
+      <div id="rubricBox">
+        <div class="rubric-row">
+          <span><strong>Ketepatan Konsep (S):</strong> Mengaitkan prinsip sains/informatika dengan benar</span>
+          <div class="score-btns">
+            <label><input type="radio" name="r1" value="1" data-k="r1" /><span>1</span></label>
+            <label><input type="radio" name="r1" value="2" data-k="r1" /><span>2</span></label>
+            <label><input type="radio" name="r1" value="3" data-k="r1" /><span>3</span></label>
+            <label><input type="radio" name="r1" value="4" data-k="r1" /><span>4</span></label>
+          </div>
+        </div>
+        <div class="rubric-row">
+          <span><strong>Akurasi Data &amp; Hitungan (T &amp; M):</strong> Tabel lengkap dan sesuai simulasi</span>
+          <div class="score-btns">
+            <label><input type="radio" name="r2" value="1" data-k="r2" /><span>1</span></label>
+            <label><input type="radio" name="r2" value="2" data-k="r2" /><span>2</span></label>
+            <label><input type="radio" name="r2" value="3" data-k="r2" /><span>3</span></label>
+            <label><input type="radio" name="r2" value="4" data-k="r2" /><span>4</span></label>
+          </div>
+        </div>
+        <div class="rubric-row">
+          <span><strong>Kreativitas Desain &amp; Visual (E &amp; A):</strong> Solusi realistis &amp; komunikatif</span>
+          <div class="score-btns">
+            <label><input type="radio" name="r3" value="1" data-k="r3" /><span>1</span></label>
+            <label><input type="radio" name="r3" value="2" data-k="r3" /><span>2</span></label>
+            <label><input type="radio" name="r3" value="3" data-k="r3" /><span>3</span></label>
+            <label><input type="radio" name="r3" value="4" data-k="r3" /><span>4</span></label>
+          </div>
+        </div>
+        <div class="rubric-row">
+          <span><strong>Komitmen Aksi SDGs:</strong> Rencana aksi nyata &amp; refleksi bermakna</span>
+          <div class="score-btns">
+            <label><input type="radio" name="r4" value="1" data-k="r4" /><span>1</span></label>
+            <label><input type="radio" name="r4" value="2" data-k="r4" /><span>2</span></label>
+            <label><input type="radio" name="r4" value="3" data-k="r4" /><span>3</span></label>
+            <label><input type="radio" name="r4" value="4" data-k="r4" /><span>4</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="total-box">
+        <span>Total Nilai Rubrik (Skor / 16 × 100)</span>
+        <span id="rubricTotal">0 / 16 (Nilai: 0)</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var KEY = "labvir_lkpd-sdg-12";
+      function load() {
+        try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; }
+      }
+      function save(data) {
+        try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+        var el = document.getElementById("saveStatus");
+        if (el) el.textContent = "💾 Tersimpan otomatis pukul " + new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      }
+      function calcScore() {
+        var sum = 0;
+        ["r1", "r2", "r3", "r4"].forEach(function (n) {
+          var checked = document.querySelector('input[name="' + n + '"]:checked');
+          if (checked) sum += parseInt(checked.value, 10);
+        });
+        var nilai = Math.round((sum / 16) * 100);
+        document.getElementById("rubricTotal").textContent = sum + " / 16 (Nilai: " + nilai + ")";
+      }
+
+      var data = load();
+      document.querySelectorAll("[data-k]").forEach(function (el) {
+        var k = el.getAttribute("data-k");
+        if (el.type === "checkbox") {
+          el.checked = !!data[k];
+          el.addEventListener("change", function () { data[k] = el.checked; save(data); });
+        } else if (el.type === "radio") {
+          if (data[k] === el.value) el.checked = true;
+          el.addEventListener("change", function () { data[k] = el.value; save(data); calcScore(); });
+        } else {
+          if (data[k] !== undefined) el.value = data[k];
+          el.addEventListener("input", function () { data[k] = el.value; save(data); });
+        }
+      });
+
+      calcScore();
+
+      document.getElementById("btnReset").addEventListener("click", function () {
+        if (!confirm("Reset semua isian LKPD ini?")) return;
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        data = {};
+        document.querySelectorAll("[data-k]").forEach(function (el) {
+          if (el.type === "checkbox" || el.type === "radio") el.checked = false;
+          else el.value = "";
+        });
+        calcScore();
+        document.getElementById("saveStatus").textContent = "🔄 LKPD sudah direset.";
+      });
+    })();
+  </script>
+</body>
+</html>
