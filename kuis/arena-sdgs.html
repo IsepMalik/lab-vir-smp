@@ -1,1 +1,1009 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arena Tantangan Cepat 5 Menit: SDGs + STEAM — labVir</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-soft: #ccfbf1;
+      --indigo: #4f46e5;
+      --indigo-soft: #e0e7ff;
+      --ok: #10b981;
+      --ok-soft: #d1fae5;
+      --bad: #ef4444;
+      --bad-soft: #fee2e2;
+      --warn: #f59e0b;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
 
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(13, 148, 136, 0.08), transparent 35%),
+        radial-gradient(circle at 88% 85%, rgba(79, 70, 229, 0.08), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .hdr {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 45%, #4f46e5 100%);
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
+    }
+    .hdr-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .hdr-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.22);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 2px;
+    }
+    .hdr h1 { margin: 0; font-size: clamp(1.05rem, 2.2vw, 1.4rem); font-weight: 900; line-height: 1.2; }
+    .hdr-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .hbtn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .hbtn:hover { background: rgba(255,255,255,0.28); }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Intro Screen */
+    .hero-top {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero-top h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 3.2vw, 2rem);
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .hero-top p {
+      margin: 0 auto;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .mode-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.16s;
+      text-align: left;
+      width: 100%;
+    }
+    .mode-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .mode-card.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .mode-card strong { display: block; font-size: 1rem; color: var(--text); margin-bottom: 4px; }
+    .mode-card span { display: block; font-size: 0.85rem; color: var(--muted); }
+
+    .team-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .pill-toggle {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .pill-toggle.active {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      color: #3730a3;
+    }
+
+    .start-wrap { text-align: center; }
+    .btn-primary {
+      min-height: 54px;
+      padding: 0 32px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0d9488 0%, #4f46e5 100%);
+      color: #fff;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+      transition: transform 0.14s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .sdg-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+    .sdg-chip {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Quiz HUD */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hud-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .hud-box.timer-urgent {
+      background: var(--bad-soft);
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+    .hud-lbl { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+    .hud-val { font-size: 1.28rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0d9488, #4f46e5);
+      transition: width 0.3s ease;
+    }
+
+    .team-turn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .team-a { background: #ccfbf1; color: #0f766e; }
+    .team-b { background: #e0e7ff; color: #3730a3; }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .q-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      color: #3730a3;
+    }
+    .q-tag.ipa { background: var(--primary-soft); color: var(--primary-dark); }
+    .q-link {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+    .q-link:hover { text-decoration: underline; }
+
+    .q-text {
+      margin: 0 0 18px;
+      font-size: clamp(1.1rem, 2.2vw, 1.38rem);
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 680px) {
+      .opt-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .opt-btn {
+      min-height: 64px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.14s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+    .opt-btn.correct {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: #065f46;
+    }
+    .opt-btn.correct .opt-letter { background: var(--ok); color: #fff; }
+    .opt-btn.wrong {
+      background: var(--bad-soft);
+      border-color: var(--bad);
+      color: #991b1b;
+    }
+    .opt-btn.wrong .opt-letter { background: var(--bad); color: #fff; }
+    .opt-btn:disabled { cursor: default; opacity: 0.9; }
+
+    /* Feedback Box */
+    .fb-box {
+      margin-top: 16px;
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .fb-box.ok { background: #ecfdf5; border-color: #6ee7b7; }
+    .fb-box.bad { background: #fef2f2; border-color: #fca5a5; }
+    .fb-title { font-weight: 900; font-size: 1rem; margin-bottom: 4px; }
+    .fb-desc { font-size: 0.94rem; color: #1e293b; margin: 0 0 12px; }
+    .fb-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn-next {
+      min-height: 46px;
+      padding: 0 22px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary-dark);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+    .btn-next:hover { background: var(--primary); }
+
+    /* Result Screen */
+    .res-hero { text-align: center; margin-bottom: 20px; }
+    .res-score {
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1;
+      margin: 6px 0;
+    }
+    .team-scores {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+    .tscore-card {
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      font-weight: 900;
+    }
+    .review-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .rev-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      font-size: 0.9rem;
+    }
+    .rev-item.bad { border-left: 5px solid var(--bad); }
+    .rev-item.ok { border-left: 5px solid var(--ok); }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-left">
+      <a class="hbtn" href="../index.html">← Hub</a>
+      <div>
+        <span class="hdr-badge">Ice Breaking &amp; Asesmen Formatif · SDGs + STEAM</span>
+        <h1>Arena Tantangan Cepat 5 Menit</h1>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button class="hbtn" id="btnSound" type="button">🔊 Suara: Aktif</button>
+      <button class="hbtn" id="btnFull" type="button">⛶ Layar Penuh</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- START SCREEN -->
+    <section class="card" id="screenStart">
+      <div class="hero-top">
+        <span class="hero-pill">⚡ 18 Soal HOTS Berbasis 6 Simulasi labVir</span>
+        <h2>Kuis Refleksi SDGs + STEAM untuk Kelas &amp; PID</h2>
+        <p>Uji nalar sains, literasi data, dan keputusan ramah lingkunganmu dari hasil eksperimen di keenam simulasi <strong>SDGs 3, 4, 6, 7, 11, 12, dan 13</strong>. Tanpa login — tinggal pilih mode dan mulai!</p>
+      </div>
+
+      <div class="mode-grid">
+        <button class="mode-card selected" type="button" data-mode="fast">
+          <strong>⏱️ Tantangan Cepat 5 Menit</strong>
+          <span>12 soal HOTS acak + hitung mundur 05:00. Cocok buat ice breaking awal/akhir jam.</span>
+        </button>
+        <button class="mode-card" type="button" data-mode="full">
+          <strong>🔥 Arena Lengkap (18 Soal)</strong>
+          <span>Semua 18 soal dari 6 simulasi SDGs + STEAM (timer 08:00).</span>
+        </button>
+        <button class="mode-card" type="button" data-mode="chill">
+          <strong>🏫 Mode Santai PID</strong>
+          <span>18 soal tanpa batas waktu agar guru &amp; siswa bebas berdiskusi bareng di kelas.</span>
+        </button>
+      </div>
+
+      <div class="team-row">
+        <button class="pill-toggle active" type="button" id="tgSolo">👤 Main Solo</button>
+        <button class="pill-toggle" type="button" id="tgDuel">⚔️ Duel Kelas: Tim A vs Tim B</button>
+      </div>
+
+      <div class="start-wrap">
+        <button class="btn-primary" id="btnStart" type="button">🚀 Mulai Arena Sekarang</button>
+      </div>
+
+      <div class="sdg-chips">
+        <span class="sdg-chip">SDG 6 · Filter Air</span>
+        <span class="sdg-chip">SDG 7 · Rumah Surya</span>
+        <span class="sdg-chip">SDG 12 · Audit Sampah</span>
+        <span class="sdg-chip">SDG 3 &amp; 4 · Literasi Digital</span>
+        <span class="sdg-chip">SDG 11 · Sekolah Hijau</span>
+        <span class="sdg-chip">SDG 13 · Aksi Iklim</span>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section class="card hidden" id="screenQuiz">
+      <div class="hud">
+        <div class="hud-box">
+          <div class="hud-lbl">Soal</div>
+          <div class="hud-val" id="hudProg">1 / 12</div>
+        </div>
+        <div class="hud-box" id="timerBox">
+          <div class="hud-lbl">Sisa Waktu</div>
+          <div class="hud-val" id="hudTimer">05:00</div>
+        </div>
+        <div class="hud-box" id="scoreBoxSolo">
+          <div class="hud-lbl">Skor</div>
+          <div class="hud-val" id="hudScore">0</div>
+        </div>
+        <div class="hud-box" id="streakBox">
+          <div class="hud-lbl">Streak 🔥</div>
+          <div class="hud-val" id="hudStreak">0x</div>
+        </div>
+      </div>
+
+      <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+
+      <div id="turnBadgeWrap" class="hidden">
+        <span class="team-turn team-a" id="turnBadge">Giliran Tim A</span>
+      </div>
+
+      <div class="q-meta">
+        <span class="q-tag" id="qTag">SDGs 12 · Informatika</span>
+        <a class="q-link" id="qSimLink" href="#" target="_blank" rel="noopener">🧪 Buka Simulasi Terkait ↗</a>
+      </div>
+
+      <h2 class="q-text" id="qText">Memuat soal...</h2>
+
+      <div class="opt-grid" id="optGrid"></div>
+
+      <div class="fb-box hidden" id="fbBox">
+        <div class="fb-title" id="fbTitle">Benar!</div>
+        <p class="fb-desc" id="fbDesc"></p>
+        <div class="fb-actions">
+          <a class="q-link" id="fbSimLink" href="#" target="_blank" rel="noopener">Lihat rumusnya di simulasi ↗</a>
+          <button class="btn-next" id="btnNext" type="button">Soal Berikutnya →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section class="card hidden" id="screenResult">
+      <div class="res-hero">
+        <span class="hero-pill" id="resBadge">🎉 Selesai!</span>
+        <div class="res-score" id="resScore">0</div>
+        <p id="resSub" style="margin:0; color:var(--muted); font-weight:700;"></p>
+      </div>
+
+      <div class="team-scores hidden" id="duelScores">
+        <div class="tscore-card team-a">
+          <div>TIM A</div>
+          <div style="font-size:2rem;" id="scoreTimA">0</div>
+        </div>
+        <div class="tscore-card team-b">
+          <div>TIM B</div>
+          <div style="font-size:2rem;" id="scoreTimB">0</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:18px;">
+        <button class="btn-primary" id="btnReplay" type="button">🔄 Main Lagi (Acak Baru)</button>
+        <a class="hbtn" style="background:#0f172a; border-color:#0f172a;" href="../index.html">← Kembali ke Hub</a>
+      </div>
+
+      <h3 style="margin:10px 0 8px; font-size:1rem;">Pembahasan Singkat Jawaban</h3>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      // 18 HOTS questions grounded directly in the 6 labVir SDGs + STEAM simulations
+      var BANK = [
+        // --- SDG 12 (Audit Sampah Kelas) ---
+        {
+          sdg: "SDGs 12 · Informatika", isIpa: false, sim: "../simulasi/sdg-12-audit-sampah.html",
+          q: "Jika sampah plastik kelas 3,0 kg/minggu dan aksi Tumbler & Kotak Makan diaktifkan (mencegah 50%), berapa sisa plastik sebelum masuk ke Bank Sampah?",
+          opts: ["0,5 kg", "1,0 kg", "1,5 kg", "2,0 kg"],
+          ans: 2,
+          exp: "Tumbler & Kotak Makan memangkas 50% plastik baru dari sumbernya: 3,0 kg − (50% × 3,0 kg) = 1,5 kg."
+        },
+        {
+          sdg: "SDGs 12 · Informatika", isIpa: false, sim: "../simulasi/sdg-12-audit-sampah.html",
+          q: "Sampah organik kelas tercatat 4,0 kg/minggu. Saat Pemilahan Kompos aktif (mengalihkan 70%), berapa kg organik yang masih berakhir ke TPA?",
+          opts: ["0,8 kg", "1,2 kg", "2,0 kg", "2,8 kg"],
+          ans: 1,
+          exp: "Yang berhasil dikomposkan = 70% × 4,0 kg = 2,8 kg. Jadi sisa organik ke TPA = 4,0 − 2,8 = 1,2 kg."
+        },
+        {
+          sdg: "SDGs 12 · Informatika", isIpa: false, sim: "../simulasi/sdg-12-audit-sampah.html",
+          q: "Di dasbor SDG 12, mengapa aksi 'mencegah' plastik lewat tumbler jauh lebih hemat emisi CO₂e per kg dibanding 'mendaur ulang' plastik di Bank Sampah?",
+          opts: [
+            "Karena plastik baru tidak perlu diproduksi dari awal (~2,5 vs ~1,5 kg CO₂e/kg)",
+            "Karena daur ulang selalu menghasilkan lebih banyak sampah organik",
+            "Karena tumbler membuat berat sampah residu bertambah",
+            "Karena Bank Sampah tidak menerima botol plastik"
+          ],
+          ans: 0,
+          exp: "Pencegahan dari sumber memotong rantai produksi & transportasi plastik baru (ilustrasi 2,5 kg CO₂e/kg vs 1,5 kg CO₂e/kg untuk daur ulang)."
+        },
+
+        // --- SDG 6 (Filter Air Pintar) ---
+        {
+          sdg: "SDGs 6 · IPA", isIpa: true, sim: "../simulasi/sdg-6-air-bersih.html",
+          q: "Dalam merancang Filter Air Pintar, fungsi utama lapisan arang aktif dibanding kerikil dan pasir silika adalah...",
+          opts: [
+            "Menahan batu dan ranting berukuran besar saja",
+            "Menyerap bau, warna, dan zat pencemar terlarut (adsorpsi)",
+            "Mempercepat debit aliran air menjadi dua kali lipat",
+            "Menambah nilai kekeruhan (NTU) supaya air lebih pekat"
+          ],
+          ans: 1,
+          exp: "Kerikil & pasir menyaring partikel secara mekanis, sedangkan arang aktif memiliki pori mikro yang menyerap bau, warna, dan kontaminan terlarut."
+        },
+        {
+          sdg: "SDGs 6 · IPA", isIpa: true, sim: "../simulasi/sdg-6-air-bersih.html",
+          q: "Sebuah kelompok membuat lapisan pasir silika dan arang aktif sangat tebal hingga air jernih sekali, tetapi debitnya sangat lambat. Evaluasi desain yang paling tepat adalah...",
+          opts: [
+            "Menambah lagi lapisan arang agar makin tebal",
+            "Menghilangkan seluruh lapisan pasir dan arang",
+            "Menyeimbangkan ketebalan media agar NTU tetap rendah namun debit lancar",
+            "Mengganti semua media dengan tanah liat rapat"
+          ],
+          ans: 2,
+          exp: "Dalam rekayasa (Engineering), desain terbaik selalu menyeimbangkan batasan (trade-off): kejernihan (NTU), laju debit aliran, dan biaya."
+        },
+        {
+          sdg: "SDGs 6 · IPA", isIpa: true, sim: "../simulasi/sdg-6-air-bersih.html",
+          q: "Manakah indikator angka yang menandakan air hasil penyaringan menjadi LEBIH JERNIH?",
+          opts: [
+            "Nilai NTU semakin kecil mendekati 0",
+            "Nilai NTU semakin besar di atas 100",
+            "Biaya rakitan semakin mahal",
+            "Debit aliran berhenti total"
+          ],
+          ans: 0,
+          exp: "NTU (Nephelometric Turbidity Unit) mengukur tingkat kekeruhan. Makin rendah NTU, makin jernih airnya."
+        },
+
+        // --- SDG 7 (Rumah Surya Mini) ---
+        {
+          sdg: "SDGs 7 · IPA", isIpa: true, sim: "../simulasi/sdg-7-energi-bersih.html",
+          q: "Langkah pertama paling cerdas dan murah sebelum menambah banyak panel surya agar rumah mendekati status Net-Zero adalah...",
+          opts: [
+            "Menyalakan semua lampu pijar di siang hari",
+            "Menurunkan beban konsumsi lewat lampu LED & ventilasi silang",
+            "Menutup seluruh jendela supaya udara tidak bergerak",
+            "Menurunkan sudut panel hingga menghadap tanah"
+          ],
+          ans: 1,
+          exp: "Efisiensi energi (LED + ventilasi alami) langsung memangkas kebutuhan daya, sehingga kapasitas panel surya yang dibutuhkan jauh lebih kecil dan hemat."
+        },
+        {
+          sdg: "SDGs 7 · IPA", isIpa: true, sim: "../simulasi/sdg-7-energi-bersih.html",
+          q: "Kapan daya keluaran panel surya atap mencapai nilai optimalnya?",
+          opts: [
+            "Saat permukaan panel tegak lurus menerima sinar matahari",
+            "Saat panel berada di dalam ruangan tertutup",
+            "Saat cahaya matahari hanya menyentuh tepi panel",
+            "Saat permukaan panel seluruhnya menghadap ke bawah"
+          ],
+          ans: 0,
+          exp: "Intensitas cahaya yang diserap sel surya maksimum saat sudut datang sinar matahari tegak lurus terhadap permukaan panel."
+        },
+        {
+          sdg: "SDGs 7 · IPA", isIpa: true, sim: "../simulasi/sdg-7-energi-bersih.html",
+          q: "Sebuah rumah menghasilkan listrik surya 180 W dan mengonsumsi perangkat total 140 W. Bagaimana status energi rumah tersebut?",
+          opts: [
+            "Defisit 40 W",
+            "Surplus +40 W (melampaui Net-Zero)",
+            "Netral tepat 0 W",
+            "Boros 320 W"
+          ],
+          ans: 1,
+          exp: "Neraca daya = Produksi − Konsumsi = 180 W − 140 W = +40 W surplus energi bersih."
+        },
+
+        // --- SDG 3 & 4 (Kesejahteraan & Literasi Digital) ---
+        {
+          sdg: "SDGs 3 & 4 · Informatika", isIpa: false, sim: "../simulasi/sdg-3-4-literasi-digital.html",
+          q: "Seorang siswa tidur 8 jam, belajar fokus 3 jam, olahraga 1 jam, dan layar hiburan 2 jam. Berapa sisa jam dalam 24 jam untuk sekolah & aktivitas lainnya?",
+          opts: ["8 jam", "9 jam", "10 jam", "12 jam"],
+          ans: 2,
+          exp: "Total terjadwal = 8 + 3 + 1 + 2 = 14 jam. Sisa waktu = 24 − 14 = 10 jam."
+        },
+        {
+          sdg: "SDGs 3 & 4 · Informatika", isIpa: false, sim: "../simulasi/sdg-3-4-literasi-digital.html",
+          q: "Pada kondisi awal (layar hiburan 5 jam, belum cek fakta & privasi), skor Literasi Digital = 27. Jika siswa mengaktifkan Cek Fakta (+28) dan Jaga Privasi (+22) tanpa mengurangi layar, berapa skornya sekarang?",
+          opts: ["55", "69", "77", "85"],
+          ans: 2,
+          exp: "Skor awal 27 + 28 (Cek Fakta) + 22 (Jaga Privasi) = 77. Masih perlu jeda notifikasi atau kurangi layar agar tembus ≥ 85!"
+        },
+        {
+          sdg: "SDGs 3 & 4 · Informatika", isIpa: false, sim: "../simulasi/sdg-3-4-literasi-digital.html",
+          q: "Mengapa siswa tetap berisiko mengalami kelelahan fokus tinggi jika tidur hanya 6 jam dan layar hiburan 5 jam, meski ia rajin mengecek fakta?",
+          opts: [
+            "Karena cek fakta tidak menggantikan kebutuhan pemulihan otak dan mata dari tidur cukup",
+            "Karena cek fakta membuat layar HP menjadi dua kali lebih terang",
+            "Karena waktu tidur ideal remaja SMP adalah 4 jam",
+            "Karena olahraga menyebabkan mata lelah"
+          ],
+          ans: 0,
+          exp: "SDGs 3 (kesehatan) & SDGs 4 (pendidikan) saling berkaitan: otak butuh tidur 8–9 jam dan batas layar untuk bisa fokus belajar optimal."
+        },
+
+        // --- SDG 11 (Kota & Sekolah Berkelanjutan) ---
+        {
+          sdg: "SDGs 11 · IPA", isIpa: true, sim: "../simulasi/sdg-11-sekolah-berkelanjutan.html",
+          q: "Saat hujan ekstrem 80 mm/jam, pasangan inovasi mana yang paling ampuh menekan Risiko Banjir di halaman sekolah?",
+          opts: [
+            "Mengaspal seluruh halaman tanpa celah",
+            "Biopori/sumur resapan + paving berpori",
+            "Menebang pohon agar tidak menghalangi hujan",
+            "Mematikan seluruh lampu taman"
+          ],
+          ans: 1,
+          exp: "Biopori dan paving berpori memperbesar daya infiltrasi (penyerapan air ke tanah) sehingga genangan permukaan cepat surut."
+        },
+        {
+          sdg: "SDGs 11 · IPA", isIpa: true, sim: "../simulasi/sdg-11-sekolah-berkelanjutan.html",
+          q: "Suhu awal sekolah adalah 34,4 °C (efek urban heat island). Jika Taman Atap diaktifkan (-1,8 °C), kira-kira berapa suhu setelah taman atap (sebelum dihitung efek RTH & sepeda)?",
+          opts: ["30,6 °C", "31,4 °C", "32,6 °C", "36,2 °C"],
+          ans: 2,
+          exp: "Pengurangan langsung: 34,4 °C − 1,8 °C = 32,6 °C. Ditambah RTH ≥ 30%, suhu akan turun di bawah 30,5 °C!"
+        },
+        {
+          sdg: "SDGs 11 · IPA", isIpa: true, sim: "../simulasi/sdg-11-sekolah-berkelanjutan.html",
+          q: "Mengapa peralihan ke jalur sepeda dan bus listrik menurunkan angka AQI (Air Quality Index)?",
+          opts: [
+            "Karena memangkas emisi gas & partikel knalpot kendaraan bermotor fosil",
+            "Karena bus listrik menghasilkan hujan buatan",
+            "Karena sepeda menyerap karbon dioksida seperti pohon",
+            "Karena angka AQI naik jika udara makin bersih"
+          ],
+          ans: 0,
+          exp: "Makin rendah AQI, makin bersih udara. Mengurangi kendaraan berbahan bakar fosil langsung memangkas polutan PM2.5 dan CO di sekitar sekolah."
+        },
+
+        // --- SDG 13 (Aksi Perubahan Iklim) ---
+        {
+          sdg: "SDGs 13 · IPA", isIpa: true, sim: "../simulasi/sdg-13-aksi-iklim.html",
+          q: "Jika emisi listrik fosil awal 6,0 ton/thn dan Transisi Energi Terbarukan memangkas 55%, berapa sisa emisi listrik efektifnya?",
+          opts: ["2,7 ton/thn", "3,3 ton/thn", "4,0 ton/thn", "5,5 ton/thn"],
+          ans: 0,
+          exp: "Sisa emisi = 45% × 6,0 ton = 2,7 ton/thn (berhasil di bawah target 3,0 ton/thn)."
+        },
+        {
+          sdg: "SDGs 13 · IPA", isIpa: true, sim: "../simulasi/sdg-13-aksi-iklim.html",
+          q: "Apa kaitan langsung antara mengompresi file tugas/foto/audio sebelum diunggah ke cloud (Informatika Bab III) dengan SDG 13?",
+          opts: [
+            "Ukuran file lebih kecil mengurangi energi listrik pusat data untuk transfer dan penyimpanan",
+            "File terkompresi langsung berubah menjadi oksigen di udara",
+            "Kompresi file memperbesar ukuran server cloud",
+            "Tidak ada hubungannya sama sekali"
+          ],
+          ans: 0,
+          exp: "Pusat data (data center) dan jaringan internet mengonsumsi listrik besar. Memangkas ukuran data digital membantu menekan jejak karbon digital."
+        },
+        {
+          sdg: "SDGs 13 · IPA", isIpa: true, sim: "../simulasi/sdg-13-aksi-iklim.html",
+          q: "Pada simulasi SDG 13, 100 pohon menyerap 4,0 ton CO₂e/thn sementara total emisi awal bisa > 12 ton/thn. Kesimpulan paling logisnya adalah...",
+          opts: [
+            "Menanam pohon saja sudah cukup tanpa perlu mengurangi emisi listrik & transportasi",
+            "Mitigasi harus menggabungkan penurunan emisi dari sumber sekaligus penyerap karbon",
+            "Pohon tidak bisa menyerap karbon sama sekali",
+            "Suhu bumi aman meski naik di atas +3,0 °C"
+          ],
+          ans: 1,
+          exp: "Penghijauan sangat penting, tetapi untuk menahan pemanasan di bawah batas aman +1,5 °C Paris, emisi fosil harus dipangkas bersamaan."
+        }
+      ];
+
+      // State
+      var mode = "fast"; // fast (12q, 5m) | full (18q, 8m) | chill (18q, no timer)
+      var isDuel = false;
+      var soundOn = true;
+      var deck = [];
+      var idx = 0;
+      var score = 0;
+      var streak = 0;
+      var teamScores = { A: 0, B: 0 };
+      var activeTeam = "A";
+      var timerId = null;
+      var timeLeft = 300;
+      var history = [];
+      var answered = false;
+
+      // Web Audio subtle chimes (100% offline, zero external files)
+      var actx = null;
+      function playTone(type) {
+        if (!soundOn) return;
+        try {
+          if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+          var o = actx.createOscillator();
+          var g = actx.createGain();
+          o.connect(g);
+          g.connect(actx.destination);
+          var now = actx.currentTime;
+          if (type === "ok") {
+            o.frequency.setValueAtTime(523, now);
+            o.frequency.exponentialRampToValueAtTime(784, now + 0.14);
+            g.gain.setValueAtTime(0.14, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            o.start(now); o.stop(now + 0.26);
+          } else {
+            o.type = "triangle";
+            o.frequency.setValueAtTime(280, now);
+            o.frequency.linearRampToValueAtTime(190, now + 0.18);
+            g.gain.setValueAtTime(0.14, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            o.start(now); o.stop(now + 0.26);
+          }
+        } catch (e) {}
+      }
+
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function fmtTime(s) {
+        if (s < 0) s = 0;
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+      }
+
+      function showScreen(id) {
+        ["screenStart", "screenQuiz", "screenResult"].forEach(function (s) {
+          document.getElementById(s).classList.toggle("hidden", s !== id);
+        });
+      }
+
+      function startGame() {
+        var shuffled = shuffle(BANK);
+        if (mode === "fast") {
+          deck = shuffled.slice(0, 12);
+          timeLeft = 300;
+        } else if (mode === "full") {
+          deck = shuffled;
+          timeLeft = 480;
+        } else {
+          deck = shuffled;
+          timeLeft = 0;
+        }
+
+        idx = 0; score = 0; streak = 0;
+        teamScores = { A: 0, B: 0 };
+        activeTeam = "A";
+        history = [];
+        answered = false;
+
+        document.getElementById("turnBadgeWrap").classList.toggle("hidden", !isDuel);
+        document.getElementById("streakBox").classList.toggle("hidden", isDuel);
+        document.getElementById("timerBox").classList.toggle("hidden", mode === "chill");
+
+        clearInterval(timerId);
+        if (mode !== "chill") {
+          document.getElementById("hudTimer").textContent = fmtTime(timeLeft);
+          document.getElementById("timerBox").classList.remove("timer-urgent");
+          timerId = setInterval(function () {
+            timeLeft--;
+            document.getElementById("hudTimer").textContent = fmtTime(timeLeft);
+            if (timeLeft <= 30) document.getElementById("timerBox").classList.add("timer-urgent");
+            if (timeLeft <= 0) {
+              clearInterval(timerId);
+              finishGame(true);
+            }
+          }, 1000);
+        }
+
+        showScreen("screenQuiz");
+        renderQ();
+      }
+
+      function renderQ() {
+        answered = false;
+        var item = deck[idx];
+        document.getElementById("hudProg").textContent = (idx + 1) + " / " + deck.length;
+        document.getElementById("progFill").style.width = ((idx / deck.length) * 100).toFixed(1) + "%";
+        document.getElementById("hudStreak").textContent = streak + "x";
+        document.getElementById("hudScore").textContent = isDuel ? (teamScores.A + " - " + teamScores.B) : String(score);
+
+        if (isDuel) {
+          var tb = document.getElementById("turnBadge");
+          tb.textContent = "Giliran TIM " + activeTeam;
+          tb.className = "team-turn " + (activeTeam === "A" ? "team-a" : "team-b");
+        }
+
+        var tag = document.getElementById("qTag");
+        tag.textContent = item.sdg;
+        tag.className = "q-tag" + (item.isIpa ? " ipa" : "");
+
+        document.getElementById("qSimLink").href = item.sim;
+        document.getElementById("fbSimLink").href = item.sim;
+        document.getElementById("qText").textContent = item.q;
+
+        var grid = document.getElementById("optGrid");
+        var letters = ["A", "B", "C", "D"];
+        grid.innerHTML = "";
+        item.opts.forEach(function (txt, oi) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "opt-btn";
+          b.innerHTML = '<span class="opt-letter">' + letters[oi] + '</span><span>' + txt + '</span>';
+          b.addEventListener("click", function () { pick(oi); });
+          grid.appendChild(b);
+        });
+
+        document.getElementById("fbBox").classList.add("hidden");
+        document.getElementById("btnNext").textContent = (idx === deck.length - 1) ? "Lihat Hasil Akhir 🏆" : "Soal Berikutnya →";
+      }
+
+      function pick(choice) {
+        if (answered) return;
+        answered = true;
+        var item = deck[idx];
+        var isOk = choice === item.ans;
+        var btns = document.querySelectorAll("#optGrid .opt-btn");
+        btns.forEach(function (b, i) {
+          b.disabled = true;
+          if (i === item.ans) b.classList.add("correct");
+          else if (i === choice && !isOk) b.classList.add("wrong");
+        });
+
+        var pts = Math.round(100 / deck.length);
+        if (isOk) {
+          playTone("ok");
+          if (isDuel) {
+            teamScores[activeTeam] += 10;
+          } else {
+            streak++;
+            score += 10 + (streak >= 3 ? 2 : 0);
+          }
+        } else {
+          playTone("bad");
+          if (!isDuel) streak = 0;
+        }
+
+        history.push({ q: item.q, ok: isOk, right: item.opts[item.ans], exp: item.exp, sdg: item.sdg });
+
+        document.getElementById("hudStreak").textContent = streak + "x";
+        document.getElementById("hudScore").textContent = isDuel ? (teamScores.A + " - " + teamScores.B) : String(score);
+
+        var fb = document.getElementById("fbBox");
+        fb.className = "fb-box " + (isOk ? "ok" : "bad");
+        document.getElementById("fbTitle").textContent = isOk
+          ? (isDuel ? "✅ Benar! +10 untuk TIM " + activeTeam : "✅ Tepat sekali! " + (streak >= 3 ? "Bonus Streak!" : ""))
+          : "❌ Belum tepat — Jawaban benar: " + item.opts[item.ans];
+        document.getElementById("fbDesc").textContent = item.exp;
+        fb.classList.remove("hidden");
+      }
+
+      function nextQ() {
+        if (idx >= deck.length - 1) {
+          finishGame(false);
+          return;
+        }
+        idx++;
+        if (isDuel) activeTeam = activeTeam === "A" ? "B" : "A";
+        renderQ();
+      }
+
+      function finishGame(timeout) {
+        clearInterval(timerId);
+        showScreen("screenResult");
+        var rightCount = history.filter(function (h) { return h.ok; }).length;
+        var pct = deck.length ? Math.round((rightCount / deck.length) * 100) : 0;
+
+        document.getElementById("resBadge").textContent = timeout ? "⏰ Waktu Habis!" : "🎉 Arena Selesai!";
+
+        if (isDuel) {
+          document.getElementById("duelScores").classList.remove("hidden");
+          document.getElementById("scoreTimA").textContent = String(teamScores.A);
+          document.getElementById("scoreTimB").textContent = String(teamScores.B);
+          var win = teamScores.A === teamScores.B ? "Seri!" : (teamScores.A > teamScores.B ? "TIM A Menang!" : "TIM B Menang!");
+          document.getElementById("resScore").textContent = win;
+          document.getElementById("resSub").textContent = rightCount + " / " + deck.length + " soal dijawab benar oleh kelas (" + pct + "%).";
+        } else {
+          document.getElementById("duelScores").classList.add("hidden");
+          document.getElementById("resScore").textContent = pct + " / 100";
+          document.getElementById("resSub").textContent = "Benar " + rightCount + " dari " + deck.length + " soal · Poin Arena: " + score + (pct >= 80 ? " · Mantap, siap jadi Agen SDGs!" : " · Yuk uji lagi di simulasi labVir!");
+        }
+
+        var rev = document.getElementById("reviewList");
+        rev.innerHTML = "";
+        history.forEach(function (h, i) {
+          var div = document.createElement("div");
+          div.className = "rev-item " + (h.ok ? "ok" : "bad");
+          div.innerHTML = '<strong>' + (i + 1) + '. [' + h.sdg + '] ' + (h.ok ? "✅" : "❌") + '</strong> ' + h.q +
+            '<div style="margin-top:4px; color:#334155;"><b>Jawaban:</b> ' + h.right + ' — ' + h.exp + '</div>';
+          rev.appendChild(div);
+        });
+      }
+
+      // Wire Controls
+      document.querySelectorAll(".mode-card").forEach(function (c) {
+        c.addEventListener("click", function () {
+          document.querySelectorAll(".mode-card").forEach(function (x) { x.classList.remove("selected"); });
+          c.classList.add("selected");
+          mode = c.getAttribute("data-mode");
+        });
+      });
+
+      document.getElementById("tgSolo").addEventListener("click", function () {
+        isDuel = false;
+        this.classList.add("active");
+        document.getElementById("tgDuel").classList.remove("active");
+      });
+      document.getElementById("tgDuel").addEventListener("click", function () {
+        isDuel = true;
+        this.classList.add("active");
+        document.getElementById("tgSolo").classList.remove("active");
+      });
+
+      document.getElementById("btnStart").addEventListener("click", startGame);
+      document.getElementById("btnNext").addEventListener("click", nextQ);
+      document.getElementById("btnReplay").addEventListener("click", startGame);
+
+      document.getElementById("btnSound").addEventListener("click", function () {
+        soundOn = !soundOn;
+        this.textContent = soundOn ? "🔊 Suara: Aktif" : "🔇 Suara: Bisukan";
+      });
+      document.getElementById("btnFull").addEventListener("click", function () {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {});
+        else document.exitFullscreen().catch(function () {});
+      });
+    })();
+  </script>
+</body>
+</html>
