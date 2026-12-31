@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buku Saku Panduan Guru SDGs + STEAM — labVir</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --primary-tint: #f0fdfa;
+      --indigo: #4338ca;
+      --indigo-soft: #e0e7ff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --bg: #f8fafc;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      font-size: 13.5px;
+    }
+    .hdr {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 60%, #4338ca 100%);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+    }
+    .hdr-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.2);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 3px;
+    }
+    .hdr h1 { margin: 0; font-size: clamp(1.05rem, 2.2vw, 1.38rem); font-weight: 800; }
+    .hdr p { margin: 2px 0 0; font-size: 0.82rem; opacity: 0.9; }
+    .hdr-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { background: rgba(255,255,255,0.28); }
+    .btn-accent { background: #10b981; border-color: #34d399; }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 3px 12px rgba(15,23,42,0.04);
+    }
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 6px;
+    }
+    .card-title.indigo { color: var(--indigo); border-bottom-color: var(--indigo-soft); }
+
+    .note-strip {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      border-left: 5px solid #f59e0b;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      color: #78350f;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .step-box {
+      background: var(--primary-tint);
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.8rem;
+    }
+    .step-box strong { display: block; color: var(--primary); font-size: 0.8rem; margin-bottom: 2px; }
+
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .fbtn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .fbtn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.77rem;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .tag-ipa { background: #ccfbf1; color: #0f766e; }
+    .tag-inf { background: #e0e7ff; color: #3730a3; }
+
+    .sdg-key-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 13px;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+    .sdg-key-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .sdg-key-head strong { font-size: 0.9rem; color: #0f172a; }
+    .prompt-q {
+      background: #f8fafc;
+      border-left: 4px solid #6366f1;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.81rem;
+      margin: 6px 0 8px;
+    }
+    .links-inline a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      margin-right: 10px;
+      font-size: 0.78rem;
+    }
+    .links-inline a:hover { text-decoration: underline; }
+
+    .refs { margin: 0; padding-left: 18px; font-size: 0.81rem; }
+    .refs li { margin-bottom: 4px; }
+    .refs a { color: var(--primary); font-weight: 700; }
+
+    .footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+
+    @page { size: A4 portrait; margin: 10mm; }
+    @media print {
+      body { background: #fff; font-size: 10.5px; }
+      .hdr { background: #fff !important; color: #000 !important; box-shadow: none; border-bottom: 2px solid #0f172a; padding: 6px 0 8px; }
+      .hdr-badge { background: #e2e8f0; color: #0f172a; }
+      .hdr-actions, .filter-bar, .no-print { display: none !important; }
+      .wrap { padding: 8px 0 0; gap: 8px; }
+      .card { box-shadow: none; border: 1px solid #94a3b8; padding: 9px 11px; break-inside: avoid; }
+      .note-strip { padding: 6px 9px; font-size: 9.5px; }
+      th, td { padding: 4px 6px; font-size: 9.5px; }
+      .sdg-key-card { padding: 7px 9px; }
+      .prompt-q { padding: 4px 7px; font-size: 9.5px; }
+      .grid-2 { grid-template-columns: 1fr 1fr; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div>
+      <span class="hdr-badge">Pegangan Khusus Guru · Fase D (SMP Kelas 7–9)</span>
+      <h1>Buku Saku Panduan Guru SDGs + STEAM (labVir)</h1>
+      <p>Alokasi JP, Pemantik PID, Kunci Rentang Data <em>Before → After</em>, &amp; Asesmen Kokurikuler / Rapor Pendidikan</p>
+    </div>
+    <div class="hdr-actions">
+      <a class="btn" href="index.html">← Hub labVir</a>
+      <button class="btn btn-accent" type="button" onclick="window.print()">🖨️ Cetak A4 / PDF</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="note-strip">
+      <strong>Catatan Guru:</strong> File ini sengaja disimpan terpisah dari <code>catalog.js</code> siswa agar kunci jawaban rentang angka tidak mudah dibuka siswa lewat portal. Simpan tautan langsung atau cetak A4 untuk pegangan mengajar di kelas / PID.
+    </div>
+
+    <!-- 1. ALOKASI JP & SIKLUS 5 LANGKAH -->
+    <section class="card">
+      <h2 class="card-title">1. Alokasi JP &amp; Alur 5 Langkah Pembelajaran (Intrakurikuler vs Kokurikuler)</h2>
+      <div class="grid-2">
+        <div>
+          <strong>Mode Ringkas Intrakurikuler (2 JP / 80 menit)</strong>
+          <ul style="margin:4px 0 0; padding-left:18px; font-size:0.82rem;">
+            <li><strong>10 mnt:</strong> Putar audio intro 20 detik di PID + lempar pertanyaan pemantik.</li>
+            <li><strong>20 mnt:</strong> Siswa eksplorasi simulasi &amp; selesaikan 4 misi otomatis.</li>
+            <li><strong>25 mnt:</strong> Isi tabel <em>Before → After</em> + analisis data di LKPD HTML.</li>
+            <li><strong>15 mnt:</strong> Pleno singkat perbandingan hasil antarkelompok di PID.</li>
+            <li><strong>10 mnt:</strong> Refleksi 1 kebiasaan baik &amp; penilaian rubrik cepat.</li>
+          </ul>
+        </div>
+        <div>
+          <strong>Mode Proyek Kokurikuler / P5 (4–8 JP / 2–4 Pertemuan)</strong>
+          <ul style="margin:4px 0 0; padding-left:18px; font-size:0.82rem;">
+            <li><strong>Pert. 1 (2 JP):</strong> Amati isu nyata di sekolah &amp; ambil data dasar awal.</li>
+            <li><strong>Pert. 2 (2 JP):</strong> Eksperimen <code>labVir</code> + rancang strategi optimal.</li>
+            <li><strong>Pert. 3 (2 JP):</strong> Buat poster/infografis/prototipe mini (E &amp; A).</li>
+            <li><strong>Pert. 4 (2 JP):</strong> Kampanye kelas/sekolah + asesmen produk &amp; refleksi.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step-box"><strong>1. Amati Isu (SDGs)</strong>Konteks lokal sekolah/rumah yang relevan dengan target SDG.</div>
+        <div class="step-box"><strong>2. Eksplorasi labVir</strong>Uji variabel lewat slider &amp; saklar tanpa risiko/biaya bahan.</div>
+        <div class="step-box"><strong>3. Rancang &amp; Hitung</strong>Bandingkan data <em>Before → After</em> (Engineering &amp; Math).</div>
+        <div class="step-box"><strong>4. Cipta &amp; Kampanye</strong>Poster, dasbor, sketsa filter, atau kesepakatan kelas (T &amp; A).</div>
+        <div class="step-box"><strong>5. Presentasi &amp; Refleksi</strong>Uji argumen berbasis angka &amp; komitmen aksi nyata.</div>
+      </div>
+    </section>
+
+    <!-- 2. PEMANTIK PID & KUNCI RENTANG ANGKA WAJAR -->
+    <section class="card">
+      <h2 class="card-title indigo">2. Pertanyaan Pemantik PID &amp; Kunci Rentang Angka Wajar Tabel Before → After</h2>
+      <div class="filter-bar no-print">
+        <button class="fbtn active" type="button" data-filter="all">Semua (6 Unit)</button>
+        <button class="fbtn" type="button" data-filter="IPA">IPA (SDG 6, 7, 11, 13)</button>
+        <button class="fbtn" type="button" data-filter="Informatika">Informatika (SDG 12, 3 &amp; 4)</button>
+      </div>
+
+      <div class="grid-2" id="sdgGrid">
+        <!-- SDG 6 -->
+        <article class="sdg-key-card" data-mapel="IPA">
+          <div class="sdg-key-head">
+            <strong>💧 SDG 6 — Filter Air Pintar (Kls 8)</strong>
+            <span class="tag tag-ipa">IPA · ipa-7-bab3 / ipa-8</span>
+          </div>
+          <div class="prompt-q"><strong>Pemantik PID:</strong> “Kalau semua lapisan filter kita bikin paling tebal supaya air super jernih, apakah langsung jadi solusi terbaik buat sekolah? Apa risikonya?”</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tahap</th><th>Kunci Rentang Angka Wajar</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Awal</strong></td><td>NTU tinggi (keruh), debit sedang, biaya dasar.</td></tr>
+                <tr><td><strong>Uji 1 (Fokus Jernih)</strong></td><td>Arang/pasir dimaksimalkan → NTU turun drastis (jernih), tetapi <strong>debit melambat</strong> &amp; biaya naik.</td></tr>
+                <tr><td><strong>Uji 2 (Terbaik)</strong></td><td>Ketebalan seimbang → NTU jernih (target lulus misi), debit tetap lancar, biaya tetap hemat.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="links-inline" style="margin-top:6px;">
+            <a href="simulasi/sdg-6-air-bersih.html" target="_blank">🧪 Simulasi</a>
+            <a href="lkpd/lkpd-sdg-6.html" target="_blank">📄 LKPD</a>
+          </div>
+        </article>
+
+        <!-- SDG 7 -->
+        <article class="sdg-key-card" data-mapel="IPA">
+          <div class="sdg-key-head">
+            <strong>☀️ SDG 7 — Rumah Surya Mini (Kls 9)</strong>
+            <span class="tag tag-ipa">IPA · ipa-9-bab5</span>
+          </div>
+          <div class="prompt-q"><strong>Pemantik PID:</strong> “Lebih hemat mana: menambah jumlah panel surya dulu, atau mengganti lampu pijar ke LED dan membuka ventilasi silang dulu?”</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tahap</th><th>Kunci Rentang Angka Wajar</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Awal</strong></td><td>Konsumsi beban masih tinggi (lampu pijar/tanpa ventilasi) → defisit energi bersih.</td></tr>
+                <tr><td><strong>Uji 1 (Hemat Alat)</strong></td><td>LED + ventilasi silang → daya beban turun tajam sebelum panel ditambah.</td></tr>
+                <tr><td><strong>Uji 2 (Terbaik)</strong></td><td>Panel surya + sudut cahaya optimal + LED + ventilasi → <strong>Net-Zero / surplus daya</strong>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="links-inline" style="margin-top:6px;">
+            <a href="simulasi/sdg-7-energi-bersih.html" target="_blank">🧪 Simulasi</a>
+            <a href="lkpd/lkpd-sdg-7.html" target="_blank">📄 LKPD</a>
+          </div>
+        </article>
+
+        <!-- SDG 12 -->
+        <article class="sdg-key-card" data-mapel="Informatika">
+          <div class="sdg-key-head">
+            <strong>♻️ SDG 12 — Audit Sampah Kelas (Kls 8)</strong>
+            <span class="tag tag-inf">Informatika · inf-8-bab1</span>
+          </div>
+          <div class="prompt-q"><strong>Pemantik PID:</strong> “Dengan 11 kg sampah/minggu di kelas kita, kalau hanya mengandalkan daur ulang tanpa mengurangi plastik dari sumbernya, cukup nggak untuk Zero Waste?”</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tahap</th><th>Kunci Rentang Angka Wajar</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Awal (Default)</strong></td><td>Total 11,0 kg | Kelola <strong>0%</strong> | TPA <strong>11,0 kg</strong> | Hemat <strong>0,0 kg CO₂e</strong>.</td></tr>
+                <tr><td><strong>Uji 1 (Kompos+Bank)</strong></td><td>Kelola <strong>~58%</strong> | TPA <strong>~4,6 kg</strong> | Hemat <strong>~8,8–9,0 kg CO₂e</strong>.</td></tr>
+                <tr><td><strong>Uji 2 (Lengkap + Tumbler)</strong></td><td>Kelola <strong>~65%</strong> (plastik akhir <strong>≤ 1,5 kg</strong>) | TPA <strong>~3,8–4,0 kg</strong> | Hemat <strong>~10,3 kg CO₂e</strong> (untuk Misi 4 TPA ≤ 2,0 kg, turunkan input total ke ≥ 6,0 kg &amp; minimalkan residu).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="links-inline" style="margin-top:6px;">
+            <a href="simulasi/sdg-12-audit-sampah.html" target="_blank">🧪 Simulasi</a>
+            <a href="lkpd/lkpd-sdg-12.html" target="_blank">📄 LKPD</a>
+          </div>
+        </article>
+
+        <!-- SDG 3 & 4 -->
+        <article class="sdg-key-card" data-mapel="Informatika">
+          <div class="sdg-key-head">
+            <strong>🧠 SDG 3 &amp; 4 — Literasi Digital (Kls 7–8)</strong>
+            <span class="tag tag-inf">Informatika · inf-7-bab4 / inf-8-bab4</span>
+          </div>
+          <div class="prompt-q"><strong>Pemantik PID:</strong> “Kenapa dua siswa dengan waktu layar sama-sama 2 jam bisa punya skor Literasi Digital yang jauh berbeda?”</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tahap</th><th>Kunci Rentang Angka Wajar</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Awal (6/5/0,5 j)</strong></td><td>Kesejahteraan <strong>~40–48</strong> | Literasi <strong>~25–30</strong> | Risiko Lelah: <strong>Tinggi</strong>.</td></tr>
+                <tr><td><strong>Uji 1 (8/3/1 j)</strong></td><td>Kesejahteraan naik <strong>~70–80</strong> | Literasi <strong>~35–42</strong> (jika kebiasaan belum aktif).</td></tr>
+                <tr><td><strong>Uji 2 (8/≤2/1 j + 3 aksi)</strong></td><td>Kesejahteraan <strong>≥ 85</strong> | Literasi <strong>95–100</strong> | Risiko Lelah: <strong>Rendah</strong>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="links-inline" style="margin-top:6px;">
+            <a href="simulasi/sdg-3-4-literasi-digital.html" target="_blank">🧪 Simulasi</a>
+            <a href="lkpd/lkpd-sdg-3-4.html" target="_blank">📄 LKPD</a>
+          </div>
+        </article>
+
+        <!-- SDG 11 -->
+        <article class="sdg-key-card" data-mapel="IPA">
+          <div class="sdg-key-head">
+            <strong>🌳 SDG 11 — Kota &amp; Sekolah Hijau (Kls 9)</strong>
+            <span class="tag tag-ipa">IPA · ipa-9-bab6 &amp; inf-9-bab1</span>
+          </div>
+          <div class="prompt-q"><strong>Pemantik PID:</strong> “Saat hujan deras 80 mm/jam melanda kota kita, mana yang lebih cepat menahan genangan: pohon saja, atau kombinasi biopori + paving berpori?”</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tahap</th><th>Kunci Rentang Angka Wajar</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Awal (12/15/20)</strong></td><td>Suhu <strong>~33,2 °C</strong> | Banjir <strong>~63%</strong> | AQI <strong>~94</strong> | Skor Kota <strong>~40</strong>.</td></tr>
+                <tr><td><strong>Uji 1 (Biopori+Berpori)</strong></td><td>Banjir turun ke <strong>~15–26%</strong> (tergantung % biopori &amp; RTH) | Skor <strong>~62–72</strong>.</td></tr>
+                <tr><td><strong>Uji 2 (Ideal Lengkap)</strong></td><td>RTH ≥ 30%, Biopori ≥ 65%, Sepeda ≥ 50% + 3 inovasi → Suhu <strong>≤ 30,5 °C</strong>, Banjir <strong>≤ 20%</strong>, AQI <strong>≤ 40</strong>, Skor <strong>≥ 88</strong>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="links-inline" style="margin-top:6px;">
+            <a href="simulasi/sdg-11-sekolah-berkelanjutan.html" target="_blank">🧪 Simulasi</a>
+            <a href="lkpd/lkpd-sdg-11.html" target="_blank">📄 LKPD</a>
+          </div>
+        </article>
+
+        <!-- SDG 13 -->
+        <article class="sdg-key-card" data-mapel="IPA">
+          <div class="sdg-key-head">
+            <strong>🌍 SDG 13 — Aksi Perubahan Iklim (Kls 9)</strong>
+            <span class="tag tag-ipa">IPA · ipa-9-bab6 &amp; inf-9-bab3</span>
+          </div>
+          <div class="prompt-q"><strong>Pemantik PID:</strong> “Cukup nggak kalau kita cuma menanam 100 pohon tapi tetap boros listrik fosil, motor, dan menyimpan file berat di cloud?”</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tahap</th><th>Kunci Rentang Angka Wajar</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Awal (Default)</strong></td><td>Emisi bersih <strong>~11,8 ton</strong> | Serapan <strong>0,4 ton</strong> | Proyeksi 2100 <strong>~+3,3 °C</strong>.</td></tr>
+                <tr><td><strong>Uji 1 (EBT+Kompresi)</strong></td><td>Listrik turun ke <strong>~2,9 ton</strong>, cloud turun <strong>60%</strong> → Proyeksi turun ke <strong>~+2,4–2,6 °C</strong>.</td></tr>
+                <tr><td><strong>Uji 2 (Target Paris)</strong></td><td>Semua aksi + ≥ 60 pohon + tekan transportasi → Emisi bersih <strong>≤ 2,5 ton</strong>, Proyeksi <strong>≤ +1,5 °C</strong>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="links-inline" style="margin-top:6px;">
+            <a href="simulasi/sdg-13-aksi-iklim.html" target="_blank">🧪 Simulasi</a>
+            <a href="lkpd/lkpd-sdg-13.html" target="_blank">📄 LKPD</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. ASESMEN KOKURIKULER & RAPOR PENDIDIKAN -->
+    <section class="card">
+      <h2 class="card-title">3. Pemetaan Asesmen Kokurikuler / P5 &amp; Rapor Pendidikan</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimensi Asesmen / Rapor Pendidikan</th>
+              <th>Bukti Konkret dari Siswa</th>
+              <th>Keterkaitan <code>labVir</code></th>
+              <th>Indikator Skor 3–4 (Cakap–Mahir)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Numerasi</strong> (Analisis Data &amp; Bilangan)</td>
+              <td>Tabel <em>Before → After</em> lengkap di LKPD (kg, %, °C, AQI, NTU, CO₂e).</td>
+              <td>Pembacaan KPI real-time &amp; selisih skenario.</td>
+              <td>Data akurat, mampu membandingkan dua skenario dengan angka pembanding yang benar.</td>
+            </tr>
+            <tr>
+              <td><strong>Literasi</strong> (Informasi &amp; Argumen)</td>
+              <td>Jawaban analisis (a &amp; b) + poster/infografis kampanye.</td>
+              <td>Laci “Kenapa Bisa Begitu &amp; Rujukan?” + cek fakta.</td>
+              <td>Menjelaskan sebab-akibat logis dan menyertakan minimal 1 bukti angka dari simulasi.</td>
+            </tr>
+            <tr>
+              <td><strong>Karakter &amp; P5 / Kokurikuler</strong><br>(Bernalar Kritis, Kreatif, Peduli Lingkungan)</td>
+              <td>Rencana aksi kelas/rumah + refleksi kebiasaan baik.</td>
+              <td>4 misi tantangan + aksi nyata SDG.</td>
+              <td>Usulan realistis, dapat dikerjakan siswa dalam 1 minggu, serta ada pembagian peran kelompok.</td>
+            </tr>
+            <tr>
+              <td><strong>Konversi Nilai Rubrik LKPD</strong></td>
+              <td colspan="3">4 kriteria × skor 1–4 = <strong>maks. 16 poin</strong> → Nilai = <code>(Total Skor ÷ 16) × 100</code>. Rentang acuan: <strong>88–100</strong> (Mahir), <strong>75–87</strong> (Cakap), <strong>60–74</strong> (Berkembang), <strong>&lt; 60</strong> (Perlu Bimbingan).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. RUJUKAN RESMI -->
+    <section class="card">
+      <h2 class="card-title indigo">4. Rujukan Resmi &amp; Catatan Model</h2>
+      <ul class="refs">
+        <li><a href="https://sdgs.un.org/goals" target="_blank" rel="noopener">United Nations — The 17 Sustainable Development Goals</a> (rujukan target SDGs 3, 4, 6, 7, 11, 12, 13).</li>
+        <li><a href="https://unesdoc.unesco.org/ark:/48223/pf0000374802" target="_blank" rel="noopener">UNESCO — Education for Sustainable Development: A Roadmap (ESD for 2030)</a>.</li>
+        <li><a href="https://www.nextgenscience.org/topic-arrangement/msengineering-design" target="_blank" rel="noopener">NGSS — MS.Engineering Design (MS-ETS1-1 s.d. MS-ETS1-4)</a> (kerangka desain rekayasa tingkat SMP).</li>
+        <li><em>Catatan:</em> Nilai pada simulasi merupakan <strong>model matematis edukatif ilustratif</strong> agar siswa mudah memahami arah hubungan sebab-akibat antarkomponen (bukan alat ukur lapangan resmi).</li>
+      </ul>
+    </section>
+
+    <div class="footer">Panduan Guru SDGs + STEAM · Portal <strong>labVir</strong> SMP · Siap Cetak A4 Portrait</div>
+  </main>
+
+  <script>
+    (function () {
+      document.querySelectorAll(".fbtn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".fbtn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          var f = btn.getAttribute("data-filter");
+          document.querySelectorAll(".sdg-key-card").forEach(function (card) {
+            card.style.display = (f === "all" || card.getAttribute("data-mapel") === f) ? "" : "none";
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
